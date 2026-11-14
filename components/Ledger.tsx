@@ -22,6 +22,7 @@ export async function Ledger({
   range,
   types = ["sale", "return", "payment"],
   admin = false,
+  own = false,
   columns = 3,
 }: {
   supabase: SupabaseClient;
@@ -31,6 +32,7 @@ export async function Ledger({
   range: { from: string; to: string };
   types?: TxType[];
   admin?: boolean;
+  own?: boolean; // salesman viewing his own entries: edit/delete until approved
   columns?: 1 | 3;
 }) {
   const blocks = await Promise.all(
@@ -75,7 +77,7 @@ export async function Ledger({
                   )}
                   <th className="p-2 text-right">Total</th>
                   <th className="p-2">Status</th>
-                  {admin && <th className="p-2" />}
+                  {(admin || own) && <th className="p-2" />}
                 </tr>
               </thead>
               <tbody>
@@ -109,22 +111,25 @@ export async function Ledger({
                         <div className="mt-1 text-xs text-red-600">{r.rejection_reason}</div>
                       ) : null}
                     </td>
-                    {admin && (
-                      <td className="p-2 whitespace-nowrap">
-                        <Link
-                          href={`/admin/edit/${type}/${r.id}?back=${encodeURIComponent(path)}`}
-                          className="mr-2 text-blue-600"
-                        >
-                          Edit
-                        </Link>
-                        <form action={deleteTransaction} className="inline">
-                          <input type="hidden" name="type" value={type} />
-                          <input type="hidden" name="id" value={r.id} />
-                          <input type="hidden" name="back" value={path} />
-                          <SubmitButton className="text-red-600">Delete</SubmitButton>
-                        </form>
-                      </td>
-                    )}
+                    {(admin || own) &&
+                      (admin || r.status !== "approved" ? (
+                        <td className="p-2 whitespace-nowrap">
+                          <Link
+                            href={`${admin ? "/admin/edit" : "/salesman/edit"}/${type}/${r.id}?back=${encodeURIComponent(path)}`}
+                            className="mr-2 text-blue-600"
+                          >
+                            Edit
+                          </Link>
+                          <form action={deleteTransaction} className="inline">
+                            <input type="hidden" name="type" value={type} />
+                            <input type="hidden" name="id" value={r.id} />
+                            <input type="hidden" name="back" value={path} />
+                            <SubmitButton className="text-red-600" confirmText="Delete this entry?">Delete</SubmitButton>
+                          </form>
+                        </td>
+                      ) : (
+                        <td className="p-2 text-xs text-gray-400">Locked</td>
+                      ))}
                   </tr>
                 ))}
               </tbody>

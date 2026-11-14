@@ -2,6 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { homeFor, type Role } from "@/lib/session";
 
 export async function login(formData: FormData) {
   const email = String(formData.get("email") || "").trim();
@@ -27,7 +28,7 @@ export async function login(formData: FormData) {
     redirect("/login?error=disabled");
   }
 
-  redirect(profile.role === "admin" ? "/admin/dashboard" : "/salesman/dashboard");
+  redirect(homeFor(profile.role as Role));
 }
 
 export async function logout() {

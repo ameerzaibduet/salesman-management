@@ -27,7 +27,7 @@ export default async function SalesmanDashboard({ searchParams }: { searchParams
         outstanding={bal.balance}
         pending={pending.total}
       />
-      <Ledger supabase={supabase} salesmanId={user.id} path={path} sp={sp} range={range} />
+      <Ledger supabase={supabase} salesmanId={user.id} path={path} sp={sp} range={range} own />
     </>
   );
 }

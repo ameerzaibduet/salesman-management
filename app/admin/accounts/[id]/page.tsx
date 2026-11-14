@@ -7,6 +7,7 @@ import { RangeFilter } from "@/components/RangeFilter";
 import { Ledger } from "@/components/Ledger";
 import { TransactionForm } from "@/components/TransactionForm";
 import { Card, Flash } from "@/components/Shell";
+import { OpeningBalanceForm } from "@/components/OpeningBalanceForm";
 import { AdminMissedAlert } from "@/components/MissedAlert";
 
 export default async function AccountPage({
@@ -48,6 +49,12 @@ export default async function AccountPage({
         <Card label="Total returned" value={money(bal.total_returns)} />
         <Card label="Total paid" value={money(bal.total_payments)} tone="green" />
         <Card label={bal.balance < 0 ? "Advance / credit" : "Remaining dues"} value={money(Math.abs(bal.balance))} tone={bal.balance > 0 ? "red" : "green"} />
+      </div>
+
+      <div className="flex flex-wrap items-center gap-3 rounded-xl border bg-white p-3 text-sm">
+        <span className="font-medium">Previous dues (before this system)</span>
+        <OpeningBalanceForm salesmanId={id} amount={bal.opening_balance} back={path} />
+        <span className="text-xs text-gray-500">Positive = he owes you · negative = advance</span>
       </div>
 
       <RangeFilter path={path} from={range.from} to={range.to} />

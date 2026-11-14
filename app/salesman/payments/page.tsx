@@ -16,7 +16,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
       <Flash sp={sp} />
       <TransactionForm type="payment" back={path} today={today()} />
       <RangeFilter path={path} from={range.from} to={range.to} />
-      <Ledger supabase={supabase} salesmanId={user.id} path={path} sp={sp} range={range} types={["payment"]} columns={1} />
+      <Ledger supabase={supabase} salesmanId={user.id} path={path} sp={sp} range={range} types={["payment"]} columns={1} own />
     </>
   );
 }

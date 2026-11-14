@@ -19,8 +19,9 @@ function Spinner() {
 export function SubmitButton({
   children,
   className = "",
+  confirmText,
   ...props
-}: React.ButtonHTMLAttributes<HTMLButtonElement>) {
+}: React.ButtonHTMLAttributes<HTMLButtonElement> & { confirmText?: string }) {
   const { pending } = useFormStatus();
   return (
     <button
@@ -28,6 +29,10 @@ export function SubmitButton({
       type="submit"
       disabled={pending || props.disabled}
       aria-busy={pending}
+      onClick={(e) => {
+        if (confirmText && !window.confirm(confirmText)) e.preventDefault();
+        props.onClick?.(e);
+      }}
       className={`${className} inline-flex items-center justify-center gap-1.5 disabled:cursor-wait disabled:opacity-60`}
     >
       {pending && <Spinner />}

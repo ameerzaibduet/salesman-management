@@ -44,6 +44,7 @@ export default async function AdminDashboard({ searchParams }: { searchParams: P
           <thead className="bg-gray-50 text-left text-gray-500">
             <tr>
               <th className="p-2">Salesman</th>
+              <th className="p-2 text-right">Previous</th>
               <th className="p-2 text-right">Taken</th>
               <th className="p-2 text-right">Returned</th>
               <th className="p-2 text-right">Paid</th>
@@ -52,7 +53,7 @@ export default async function AdminDashboard({ searchParams }: { searchParams: P
           </thead>
           <tbody>
             {rows.length === 0 && (
-              <tr><td colSpan={5} className="p-4 text-center text-gray-400">No salesmen yet</td></tr>
+              <tr><td colSpan={6} className="p-4 text-center text-gray-400">No salesmen yet</td></tr>
             )}
             {rows.map((r) => (
               <tr key={r.salesman_id} className="border-t">
@@ -62,6 +63,7 @@ export default async function AdminDashboard({ searchParams }: { searchParams: P
                   </Link>
                   {!r.is_active && <span className="ml-2 text-xs text-gray-400">(disabled)</span>}
                 </td>
+                <td className="p-2 text-right">{money(r.opening_balance)}</td>
                 <td className="p-2 text-right">{money(r.total_sales)}</td>
                 <td className="p-2 text-right">{money(r.total_returns)}</td>
                 <td className="p-2 text-right">{money(r.total_payments)}</td>
@@ -75,6 +77,7 @@ export default async function AdminDashboard({ searchParams }: { searchParams: P
             <tfoot className="border-t bg-gray-50 font-semibold">
               <tr>
                 <td className="p-2">Total</td>
+                <td className="p-2 text-right">{money(sum("opening_balance"))}</td>
                 <td className="p-2 text-right">{money(sum("total_sales"))}</td>
                 <td className="p-2 text-right">{money(sum("total_returns"))}</td>
                 <td className="p-2 text-right">{money(sum("total_payments"))}</td>

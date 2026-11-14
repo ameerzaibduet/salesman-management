@@ -51,8 +51,24 @@ export async function saveTransaction(formData: FormData) {
   let error: { message: string } | null = null;
 
   if (id) {
-    if (profile.role !== "admin") redirect(flash(back, "error", "Not allowed"));
-    ({ error } = await supabase.from(table).update(row).eq("id", id));
+    if (profile.role === "admin") {
+      ({ error } = await supabase.from(table).update(row).eq("id", id));
+    } else if (profile.role === "salesman") {
+      // Salesmen can fix their own entries until they are approved; editing sends them back for approval.
+      const res = await supabase
+        .from(table)
+        .update(row)
+        .eq("id", id)
+        .eq("salesman_id", user.id)
+        .neq("status", "approved")
+        .select("id");
+      error = res.error;
+      if (!error && (res.data ?? []).length === 0) {
+        error = { message: "This entry is approved, so it can't be edited." };
+      }
+    } else {
+      redirect(flash(back, "error", "Not allowed"));
+    }
   } else if (profile.role === "admin") {
     const salesman_id = String(formData.get("salesman_id") || "");
     if (!salesman_id) redirect(flash(back, "error", "Salesman missing"));
@@ -73,21 +89,26 @@ export async function saveTransaction(formData: FormData) {
     flash(
       back,
       "ok",
-      profile.role === "admin" || id ? "Saved." : "Submitted. Waiting for admin approval."
+      profile.role === "admin" ? "Saved." : id ? "Saved. Waiting for admin approval again." : "Submitted. Waiting for admin approval."
     )
   );
 }
 
 export async function deleteTransaction(formData: FormData) {
-  const { supabase, profile } = await requireUser();
+  const { supabase, user, profile } = await requireUser();
   const back = safeBack(formData.get("back"));
   const type = String(formData.get("type") || "");
-  if (profile.role !== "admin" || !isTxType(type)) redirect(flash(back, "error", "Not allowed"));
-  const { error } = await supabase
-    .from(TABLES[type])
-    .delete()
-    .eq("id", String(formData.get("id") || ""));
+  if (!isTxType(type) || !["admin", "salesman"].includes(profile.role)) {
+    redirect(flash(back, "error", "Not allowed"));
+  }
+  const id = String(formData.get("id") || "");
+  let q = supabase.from(TABLES[type]).delete().eq("id", id);
+  if (profile.role === "salesman") q = q.eq("salesman_id", user.id).neq("status", "approved");
+  const { data, error } = await q.select("id");
   revalidatePath("/", "layout");
+  if (!error && (data ?? []).length === 0) {
+    redirect(flash(back, "error", "This entry is approved, so it can't be deleted."));
+  }
   redirect(error ? flash(back, "error", error.message) : flash(back, "ok", "Deleted."));
 }
 

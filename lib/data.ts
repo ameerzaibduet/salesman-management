@@ -7,6 +7,7 @@ export async function getBalance(supabase: SupabaseClient, salesmanId: string) {
     .eq("salesman_id", salesmanId)
     .maybeSingle();
   return {
+    opening_balance: Number(data?.opening_balance ?? 0),
     total_sales: Number(data?.total_sales ?? 0),
     total_returns: Number(data?.total_returns ?? 0),
     total_payments: Number(data?.total_payments ?? 0),

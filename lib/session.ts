@@ -1,11 +1,16 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 
+export type Role = "admin" | "salesman" | "labour";
+
+export const homeFor = (r: Role) =>
+  r === "admin" ? "/admin/dashboard" : r === "labour" ? "/labour/dashboard" : "/salesman/dashboard";
+
 export type Profile = {
   id: string;
   full_name: string;
   username: string | null;
-  role: "admin" | "salesman";
+  role: Role;
   is_active: boolean;
 };
 
@@ -29,10 +34,10 @@ export async function requireUser() {
   return { supabase, user, profile: profile as Profile };
 }
 
-export async function requireRole(role: "admin" | "salesman") {
+export async function requireRole(role: Role) {
   const ctx = await requireUser();
   if (ctx.profile.role !== role) {
-    redirect(ctx.profile.role === "admin" ? "/admin/dashboard" : "/salesman/dashboard");
+    redirect(homeFor(ctx.profile.role));
   }
   return ctx;
 }
