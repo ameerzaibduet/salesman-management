@@ -5,7 +5,7 @@ import { getRainSummary, PARTNER_NAMES } from "@/lib/rainsuits";
 import { Card, Flash } from "@/components/Shell";
 import { SubmitButton } from "@/components/SubmitButton";
 import { DeleteForm } from "@/components/DeleteForm";
-import { addProfitTaken, deleteProfitTaken, setCost } from "./actions";
+import { addProfitTaken, deleteProfitTaken, setCost, setDeduction } from "./actions";
 
 export default async function RainSuitsOverview({ searchParams }: { searchParams: Promise<SP> }) {
   const sp = await searchParams;
@@ -68,7 +68,7 @@ export default async function RainSuitsOverview({ searchParams }: { searchParams
         <div className="space-y-1 rounded-xl border bg-white p-4 text-sm">
           <h3 className="mb-2 font-semibold">How “amount we have now” is worked out</h3>
           <Row l="Courier cheques received" v={money(s.chequeTotal)} />
-          <Row l="+ Salesmen sales (sales − returns)" v={money(s.salesmenNetSales)} />
+          <Row l={`+ Salesmen sales (after ${money(s.deduction)} per piece taken, returns at full amount)`} v={money(s.salesmenNetSales)} />
           <Row l="+ Investment" v={money(s.investment)} />
           <Row l="− Other expenses" v={money(s.otherExp)} />
           <Row l="− Material expenses" v={money(s.materialExp)} />
@@ -80,7 +80,7 @@ export default async function RainSuitsOverview({ searchParams }: { searchParams
         </div>
       </section>
 
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid gap-4 lg:grid-cols-3">
         <form action={addProfitTaken} className="space-y-3 rounded-xl border bg-white p-4">
           <h3 className="font-semibold">Profit taken by partner</h3>
           <input type="hidden" name="back" value={back} />
@@ -113,6 +113,16 @@ export default async function RainSuitsOverview({ searchParams }: { searchParams
           )}
         </form>
 
+        <form action={setDeduction} className="space-y-3 rounded-xl border bg-white p-4">
+          <h3 className="font-semibold">Deduction per suit (flyers + printing)</h3>
+          <input type="hidden" name="back" value={back} />
+          <p className="text-sm text-gray-500">
+            Your own expense, taken from every suit a salesman takes. It is not given back when he returns a suit
+            (returns are subtracted at the full amount). Salesman dues are not affected. Now: <b>{money(s.deduction)}</b>
+          </p>
+          <label className="block text-sm">Rs. per suit<input name="deduction" type="number" step="0.01" min="0" defaultValue={s.deduction} required className={input} /></label>
+          <SubmitButton className="rounded-lg bg-black px-4 py-2 text-white">Save</SubmitButton>
+        </form>
       </div>
 
       <section className="overflow-x-auto rounded-xl border bg-white">
@@ -123,7 +133,9 @@ export default async function RainSuitsOverview({ searchParams }: { searchParams
               <th className="p-2">Salesman</th>
               <th className="p-2 text-right">Taken</th>
               <th className="p-2 text-right">Returned</th>
-              <th className="p-2 text-right">Net qty</th>
+              <th className="p-2 text-right">Taken amount</th>
+              <th className="p-2 text-right">− Deduction</th>
+              <th className="p-2 text-right">− Returned amount</th>
               <th className="p-2 text-right">Net sales</th>
               <th className="p-2 text-right">Cost</th>
               <th className="p-2 text-right">Profit</th>
@@ -131,14 +143,16 @@ export default async function RainSuitsOverview({ searchParams }: { searchParams
           </thead>
           <tbody>
             {s.salesmen.length === 0 && (
-              <tr><td colSpan={7} className="p-4 text-center text-gray-400">No approved Rain Suit entries yet</td></tr>
+              <tr><td colSpan={9} className="p-4 text-center text-gray-400">No approved Rain Suit entries yet</td></tr>
             )}
             {s.salesmen.map((r) => (
               <tr key={r.id} className="border-t">
                 <td className="p-2"><Link href={`/admin/accounts/${r.id}`} className="text-blue-600 hover:underline">{r.name}</Link></td>
                 <td className="p-2 text-right">{r.takenQty}</td>
                 <td className="p-2 text-right">{r.retQty}</td>
-                <td className="p-2 text-right">{r.netQty}</td>
+                <td className="p-2 text-right">{money(r.takenAmt)}</td>
+                <td className="p-2 text-right">− {money(r.deducted)}</td>
+                <td className="p-2 text-right">− {money(r.retAmt)}</td>
                 <td className="p-2 text-right">{money(r.netSales)}</td>
                 <td className="p-2 text-right">{money(r.cost)}</td>
                 <td className="p-2 text-right font-medium">{money(r.profit)}</td>
@@ -149,7 +163,9 @@ export default async function RainSuitsOverview({ searchParams }: { searchParams
             <tfoot className="border-t bg-gray-50 font-semibold">
               <tr>
                 <td className="p-2">Total</td><td /><td />
-                <td className="p-2 text-right">{s.netQty}</td>
+                <td className="p-2 text-right">{money(s.takenAmt)}</td>
+                <td className="p-2 text-right">− {money(s.deducted)}</td>
+                <td className="p-2 text-right">− {money(s.retAmt)}</td>
                 <td className="p-2 text-right">{money(s.salesmenNetSales)}</td>
                 <td className="p-2 text-right">{money(s.salesmenNetSales - s.salesmenProfit)}</td>
                 <td className="p-2 text-right">{money(s.salesmenProfit)}</td>

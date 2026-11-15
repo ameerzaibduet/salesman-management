@@ -32,6 +32,15 @@ export async function setCost(formData: FormData) {
   go(back, error ? "error" : "ok", error ? error.message : "Cost saved. Older entries keep their old cost.");
 }
 
+export async function setDeduction(formData: FormData) {
+  const { supabase } = await requireRole("admin");
+  const back = safeBack(formData.get("back"));
+  const v = num(formData.get("deduction"));
+  if (!(v >= 0)) go(back, "error", "Enter a valid amount.");
+  const { error } = await supabase.from("rain_suit_settings").upsert({ id: true, deduction_per_piece: v });
+  go(back, error ? "error" : "ok", error ? error.message : "Saved.");
+}
+
 /* ---------- partner profit taken ---------- */
 export async function addProfitTaken(formData: FormData) {
   const { supabase } = await requireRole("admin");
