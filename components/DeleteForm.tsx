@@ -15,7 +15,7 @@ export function DeleteForm({
     <form action={action}>
       <input type="hidden" name="id" value={id} />
       <input type="hidden" name="back" value={back} />
-      <SubmitButton className="text-red-600" confirmText={confirmText}>Delete</SubmitButton>
+      <SubmitButton className="text-rose-700" confirmText={confirmText}>Delete</SubmitButton>
     </form>
   );
 }

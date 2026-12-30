@@ -18,47 +18,47 @@ export default async function DuesPage({ searchParams }: { searchParams: Promise
   return (
     <>
       <Flash sp={sp} />
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-5">
         <Card label="Previous dues" value={money(sum("opening_balance"))} />
-        <Card label="Total taken" value={money(sum("total_sales"))} />
-        <Card label="Total returned" value={money(sum("total_returns"))} />
+        <Card kind="taken" label="Total taken" value={money(sum("total_sales"))} />
+        <Card kind="returned" label="Total returned" value={money(sum("total_returns"))} />
         <Card label="Total paid" value={money(sum("total_payments"))} tone="green" />
         <Card label="Total dues" value={money(total)} tone={total > 0 ? "red" : "green"} />
       </div>
 
-      <section className="overflow-x-auto rounded-xl border bg-white">
-        <h3 className="border-b p-3 font-semibold">Dues by salesman — click a name to see full history</h3>
-        <p className="border-b bg-gray-50 px-3 py-2 text-xs text-gray-500">
+      <section className="overflow-x-auto panel">
+        <h3 className="panel-head">Dues by salesman — click a name to see full history</h3>
+        <p className="border-b bg-brand-50 px-3 py-2 text-xs text-stone-600">
           Dues = previous dues + taken − returned − paid. Enter previous dues as a positive number if he owes you,
           or a negative number if he paid in advance.
         </p>
         <table className="w-full text-sm">
-          <thead className="bg-gray-50 text-left text-gray-500">
+          <thead className="table-head">
             <tr>
-              <th className="p-2">Salesman</th>
-              <th className="p-2">Previous dues</th>
-              <th className="p-2 text-right">Taken</th>
-              <th className="p-2 text-right">Returned</th>
-              <th className="p-2 text-right">Paid</th>
-              <th className="p-2 text-right">Dues</th>
-              <th className="p-2" />
+              <th className="px-3 py-2.5">Salesman</th>
+              <th className="px-3 py-2.5">Previous dues</th>
+              <th className="px-3 py-2.5 text-right">Taken</th>
+              <th className="px-3 py-2.5 text-right">Returned</th>
+              <th className="px-3 py-2.5 text-right">Paid</th>
+              <th className="px-3 py-2.5 text-right">Dues</th>
+              <th className="px-3 py-2.5" />
             </tr>
           </thead>
           <tbody>
             {rows.length === 0 && (
-              <tr><td colSpan={7} className="p-4 text-center text-gray-400">No salesmen yet</td></tr>
+              <tr><td colSpan={7} className="p-4 text-center text-stone-600">No salesmen yet</td></tr>
             )}
             {rows.map((r) => {
               const bal = Number(r.balance);
               return (
-                <tr key={r.salesman_id} className="border-t align-middle hover:bg-gray-50">
-                  <td className="p-2">
-                    <Link href={`/admin/accounts/${r.salesman_id}`} className="font-medium text-blue-600 hover:underline">
+                <tr key={r.salesman_id} className="border-t align-middle hover:bg-brand-50">
+                  <td className="px-3 py-2.5">
+                    <Link href={`/admin/accounts/${r.salesman_id}`} className="link">
                       {r.full_name || r.username}
                     </Link>
-                    {!r.is_active && <span className="ml-2 text-xs text-gray-400">(disabled)</span>}
+                    {!r.is_active && <span className="ml-2 text-xs text-stone-600">(disabled)</span>}
                   </td>
-                  <td className="p-2">
+                  <td className="px-3 py-2.5">
                     <OpeningBalanceForm
                       salesmanId={r.salesman_id}
                       amount={Number(r.opening_balance)}
@@ -66,14 +66,14 @@ export default async function DuesPage({ searchParams }: { searchParams: Promise
                       compact
                     />
                   </td>
-                  <td className="p-2 text-right">{money(r.total_sales)}</td>
-                  <td className="p-2 text-right">{money(r.total_returns)}</td>
-                  <td className="p-2 text-right">{money(r.total_payments)}</td>
-                  <td className={`p-2 text-right font-semibold ${bal > 0 ? "text-red-600" : "text-green-600"}`}>
+                  <td className="px-3 py-2.5 text-right">{money(r.total_sales)}</td>
+                  <td className="px-3 py-2.5 text-right">{money(r.total_returns)}</td>
+                  <td className="px-3 py-2.5 text-right">{money(r.total_payments)}</td>
+                  <td className={`px-3 py-2.5 text-right font-semibold ${bal > 0 ? "text-rose-700" : "text-emerald-700"}`}>
                     {bal < 0 ? `${money(Math.abs(bal))} advance` : money(bal)}
                   </td>
-                  <td className="p-2 text-right">
-                    <Link href={`/admin/accounts/${r.salesman_id}`} className="rounded border px-2 py-1">
+                  <td className="px-3 py-2.5 text-right">
+                    <Link href={`/admin/accounts/${r.salesman_id}`} className="btn btn-sm btn-outline">
                       View history
                     </Link>
                   </td>
@@ -82,14 +82,14 @@ export default async function DuesPage({ searchParams }: { searchParams: Promise
             })}
           </tbody>
           {rows.length > 0 && (
-            <tfoot className="border-t bg-gray-50 font-semibold">
+            <tfoot className="table-foot">
               <tr>
-                <td className="p-2">Total</td>
-                <td className="p-2">{money(sum("opening_balance"))}</td>
-                <td className="p-2 text-right">{money(sum("total_sales"))}</td>
-                <td className="p-2 text-right">{money(sum("total_returns"))}</td>
-                <td className="p-2 text-right">{money(sum("total_payments"))}</td>
-                <td className="p-2 text-right">{money(total)}</td>
+                <td className="px-3 py-2.5">Total</td>
+                <td className="px-3 py-2.5">{money(sum("opening_balance"))}</td>
+                <td className="px-3 py-2.5 text-right">{money(sum("total_sales"))}</td>
+                <td className="px-3 py-2.5 text-right">{money(sum("total_returns"))}</td>
+                <td className="px-3 py-2.5 text-right">{money(sum("total_payments"))}</td>
+                <td className="px-3 py-2.5 text-right">{money(total)}</td>
                 <td />
               </tr>
             </tfoot>

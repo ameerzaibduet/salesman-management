@@ -36,16 +36,17 @@ export async function AccountSummary({
 
   return (
     <>
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">
-        <Card label="Products taken (period)" value={money(sum("taken"))} />
-        <Card label="Returned (period)" value={money(sum("returned"))} />
-        <Card label="Payments (period)" value={money(sum("paid"))} tone="green" />
+      <div className={`grid grid-cols-2 gap-3 ${pending === undefined ? "lg:grid-cols-4" : "md:grid-cols-3 xl:grid-cols-5"}`}>
+        <Card soft kind="taken" label="Products taken (period)" value={money(sum("taken"))} />
+        <Card soft kind="returned" label="Returned (period)" value={money(sum("returned"))} />
+        <Card soft label="Payments (period)" value={money(sum("paid"))} tone="green" />
         <Card
+          soft
           label={outstanding < 0 ? "Advance / credit (all time)" : "Outstanding dues (all time)"}
           value={money(Math.abs(outstanding))}
           tone={outstanding > 0 ? "red" : "green"}
         />
-        {pending !== undefined && <Card label="Pending approval" value={String(pending)} />}
+        {pending !== undefined && <Card soft kind="pending" label="Pending approval" value={String(pending)} />}
       </div>
       <ActivityChart data={points} />
     </>

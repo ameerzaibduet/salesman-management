@@ -39,11 +39,11 @@ export function TransactionForm({
   const [qty, setQty] = useState(String(defaults.quantity ?? ""));
   const [price, setPrice] = useState(String(defaults.unit_price ?? ""));
   const total = (Number(qty) || 0) * (Number(price) || 0);
-  const input = "w-full rounded-lg border p-2";
+  const input = "field";
 
   return (
-    <form action={saveTransaction} className="grid gap-3 rounded-xl border bg-white p-4 sm:grid-cols-2">
-      <h3 className="font-semibold sm:col-span-2">{LABEL[type]}</h3>
+    <form action={saveTransaction} className="grid gap-3 panel p-4 sm:grid-cols-2">
+      <h3 className={`panel-head kind-${type} -mx-4 -mt-4 mb-1 rounded-t-2xl sm:col-span-2`}>{LABEL[type]}</h3>
       <input type="hidden" name="type" value={type} />
       <input type="hidden" name="back" value={back} />
       {salesmanId && <input type="hidden" name="salesman_id" value={salesmanId} />}
@@ -97,7 +97,7 @@ export function TransactionForm({
           </label>
           <div className="text-sm">
             Total
-            <div className="rounded-lg border bg-gray-50 p-2 font-semibold">Rs. {total.toLocaleString()}</div>
+            <div className="rounded-lg bg-gold-100 px-3 py-2.5 font-display font-bold">Rs. {total.toLocaleString()}</div>
           </div>
         </>
       )}
@@ -108,7 +108,7 @@ export function TransactionForm({
       </label>
 
       <div className="sm:col-span-2">
-        <SubmitButton className="rounded-lg bg-black px-4 py-2 text-white">
+        <SubmitButton className="btn btn-primary">
           {submitLabel ?? (salesmanId || id ? "Save" : "Submit for approval")}
         </SubmitButton>
       </div>

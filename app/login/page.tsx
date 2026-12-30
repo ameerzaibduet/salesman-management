@@ -1,10 +1,7 @@
-import { Bricolage_Grotesque, Noto_Nastaliq_Urdu } from "next/font/google";
+import { display as sans, urdu } from "@/lib/fonts";
 import { login } from "./actions";
 import { SubmitButton } from "@/components/SubmitButton";
 import { PasswordInput } from "@/components/PasswordInput";
-
-const sans = Bricolage_Grotesque({ subsets: ["latin"], display: "swap" });
-const urdu = Noto_Nastaliq_Urdu({ subsets: ["arabic"], weight: ["600", "700"], display: "swap" });
 
 const field =
   "w-full rounded-lg border border-stone-300 bg-white px-4 py-3 text-[15px] text-stone-900 placeholder:text-stone-400 " +

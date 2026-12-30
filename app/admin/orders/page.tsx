@@ -42,7 +42,7 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
               key={c.id}
               href={hrefWith(path, sp, { user: c.id, op: 0 })}
               aria-current={active ? "true" : undefined}
-              className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 ${active ? "bg-black text-white" : "bg-white hover:bg-gray-100"}`}
+              className={`chip ${active ? "chip-on" : ""}`}
             >
               {c.label} <LinkSpinner />
             </Link>
@@ -50,8 +50,8 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
         })}
       </div>
       <div className="grid gap-3 sm:grid-cols-3">
-        <Card label="Booked orders" value={sum("booked").toLocaleString()} />
-        <Card label="Booked COD amount" value={money(sum("cod"))} />
+        <Card kind="taken" label="Booked orders" value={sum("booked").toLocaleString()} />
+        <Card kind="paid" label="Booked COD amount" value={money(sum("cod"))} />
         <Card label="Not booked / to check" value={sum("attention").toLocaleString()} tone={sum("attention") ? "red" : undefined} />
       </div>
       <OrdersTable supabase={supabase} userId={user} path={path} sp={sp} range={range} showUser />

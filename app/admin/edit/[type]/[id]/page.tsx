@@ -25,8 +25,8 @@ export default async function EditPage({
   return (
     <div className="mx-auto max-w-2xl space-y-4">
       <Flash sp={sp} />
-      <p className="text-sm text-gray-500">
-        Editing keeps the entry&apos;s current status ({row.status}). <a href={back} className="text-blue-600">← Back</a>
+      <p className="text-sm text-stone-600">
+        Editing keeps the entry&apos;s current status ({row.status}). <a href={back} className="link">← Back</a>
       </p>
       <TransactionForm
         type={type}

@@ -33,15 +33,14 @@ const STATE_CLASS: Record<State, string> = {
   new: "bg-gray-100 text-gray-700",
   ready: "bg-blue-100 text-blue-800",
   booking: "bg-violet-100 text-violet-800",
-  booked: "bg-green-100 text-green-700",
+  booked: "bg-emerald-100 text-emerald-700",
   duplicate: "bg-yellow-100 text-yellow-800",
-  invalid: "bg-red-100 text-red-700",
-  failed: "bg-red-100 text-red-700",
-  review: "bg-red-100 text-red-700",
+  invalid: "bg-rose-100 text-rose-700",
+  failed: "bg-rose-100 text-rose-700",
+  review: "bg-rose-100 text-rose-700",
 };
 
-const btn =
-  "inline-flex items-center justify-center gap-1.5 rounded-lg px-4 py-2 text-sm font-medium disabled:cursor-not-allowed disabled:opacity-50";
+const btn = "btn";
 const REVIEW = "No clear answer came back, so this order may already be booked. Check your orders list and the PostEx portal.";
 
 // Booked rows, and rows that may be booked, must never be edited or sent again.
@@ -135,7 +134,7 @@ function OrderFields({
         value={order[key]}
         disabled={disabled}
         onChange={(e) => onChange({ ...order, [key]: e.target.value })}
-        className="w-full rounded-lg border bg-white p-2 disabled:opacity-60"
+        className="field"
       />
     </label>
   );
@@ -321,10 +320,10 @@ export function BookingPanel() {
   const failed = count("failed");
 
   return (
-    <section className="space-y-4 rounded-xl border bg-white p-4">
+    <section className="space-y-4 panel p-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="font-semibold">Book orders</h2>
-        <div className="inline-flex rounded-lg border bg-gray-50 p-1" role="group" aria-label="Booking method">
+        <h2 className="panel-title">Book orders</h2>
+        <div className="inline-flex rounded-lg border bg-brand-50 p-1" role="group" aria-label="Booking method">
           {(["csv", "manual"] as const).map((m) => (
             <button
               key={m}
@@ -337,7 +336,7 @@ export function BookingPanel() {
                 setNotice("");
               }}
               className={`rounded-md px-4 py-1.5 text-sm font-medium disabled:cursor-not-allowed ${
-                mode === m ? "bg-black text-white shadow-sm" : "text-gray-600 hover:bg-gray-200"
+                mode === m ? "bg-brand-800 text-white shadow-sm" : "text-stone-600 hover:bg-brand-100"
               }`}
             >
               {m === "csv" ? "CSV upload" : "Manual"}
@@ -346,8 +345,8 @@ export function BookingPanel() {
         </div>
       </div>
 
-      {notice && <p role="status" className="rounded bg-green-50 p-3 text-sm text-green-700">{notice}</p>}
-      {error && <p role="alert" className="rounded bg-red-50 p-3 text-sm text-red-700">{error}</p>}
+      {notice && <p role="status" className="notice notice-ok">{notice}</p>}
+      {error && <p role="alert" className="notice notice-error">{error}</p>}
       <datalist id="postex-cities">{cities.map((c) => <option key={c} value={c} />)}</datalist>
 
       {mode === "manual" ? (
@@ -360,28 +359,28 @@ export function BookingPanel() {
         >
           <OrderFields order={manual} onChange={setManual} disabled={busy} autoRef />
           <div className="flex gap-2 sm:col-span-2">
-            <button type="submit" disabled={busy} className={`${btn} bg-black text-white`}>
+            <button type="submit" disabled={busy} className={`${btn} btn-primary`}>
               {task === "manual" ? <Spinner /> : <Truck size={16} />}
               {task === "manual" ? "Booking…" : "Book order"}
             </button>
-            <button type="button" disabled={busy} onClick={() => setManual(EMPTY_ORDER)} className={`${btn} border`}>
+            <button type="button" disabled={busy} onClick={() => setManual(EMPTY_ORDER)} className={`${btn} btn-outline`}>
               Clear
             </button>
           </div>
         </form>
       ) : (
         <>
-          <p className="text-sm text-gray-500">
+          <p className="text-sm text-stone-600">
             Download the template, fill in your orders and upload it. Items, weight and order detail are optional.
           </p>
           <div className="flex flex-wrap gap-2">
-            <button type="button" onClick={() => download("orders-template.csv", CSV_TEMPLATE)} className={`${btn} border hover:bg-gray-50`}>
+            <button type="button" onClick={() => download("orders-template.csv", CSV_TEMPLATE)} className={`${btn} btn-outline`}>
               <Download size={16} /> Template
             </button>
             <label
-              className={`${btn} focus-within:ring-2 focus-within:ring-black focus-within:ring-offset-2 ${
+              className={`${btn} focus-within:ring-2 focus-within:ring-brand-600 focus-within:ring-offset-2 ${
                 busy ? "cursor-not-allowed opacity-50" : "cursor-pointer"
-              } ${rows.length ? "border" : "bg-black text-white"}`}
+              } ${rows.length ? "btn-outline" : "btn-primary"}`}
             >
               <FileUp size={16} /> 1. Upload CSV
               <input
@@ -399,7 +398,7 @@ export function BookingPanel() {
               type="button"
               onClick={() => void checkCsv()}
               disabled={busy || !count("new", "ready")}
-              className={`${btn} ${count("new") ? "bg-black text-white" : "border"}`}
+              className={`${btn} ${count("new") ? "btn-primary" : "btn-outline"}`}
             >
               {task === "check" ? <Spinner /> : <SearchCheck size={16} />}
               {task === "check" ? "Checking…" : "2. Check CSV"}
@@ -408,7 +407,7 @@ export function BookingPanel() {
               type="button"
               onClick={() => void run("book", () => bookRows(rows.filter((r) => r.state === "ready")))}
               disabled={busy || !ready}
-              className={`${btn} ${ready || task === "book" ? "bg-green-700 text-white" : "border"}`}
+              className={`${btn} ${ready || task === "book" ? "btn-gold" : "btn-outline"}`}
             >
               {task === "book" ? <Spinner /> : <Truck size={16} />}
               {task === "book" ? progress : `3. Book ${ready} order(s)`}
@@ -418,7 +417,7 @@ export function BookingPanel() {
                 type="button"
                 onClick={() => void run("retry", () => bookRows(rows.filter((r) => r.state === "failed")))}
                 disabled={busy}
-                className={`${btn} border border-red-200 text-red-700`}
+                className={`${btn} btn-outline text-rose-700`}
               >
                 {task === "retry" ? <Spinner /> : <RefreshCw size={16} />}
                 {task === "retry" ? progress : `Retry failed (${failed})`}
@@ -434,7 +433,7 @@ export function BookingPanel() {
                     resultsCsv(rows.map((r) => ({ ...r.order, result: STATE_LABEL[r.state], tracking: r.tracking, message: r.message })))
                   )
                 }
-                className={`${btn} border`}
+                className={`${btn} btn-outline`}
               >
                 <Download size={16} /> Results
               </button>
@@ -444,45 +443,45 @@ export function BookingPanel() {
           {rows.length > 0 && (
             <div className="overflow-x-auto rounded-lg border">
               <table className="w-full min-w-[800px] text-sm">
-                <thead className="bg-gray-50 text-left text-gray-500">
+                <thead className="table-head">
                   <tr>
-                    <th className="p-2">Row / reference</th>
-                    <th className="p-2">Customer</th>
-                    <th className="p-2">City</th>
-                    <th className="p-2 text-right">COD</th>
-                    <th className="p-2">Result</th>
-                    <th className="p-2"><span className="sr-only">Actions</span></th>
+                    <th className="px-3 py-2.5">Row / reference</th>
+                    <th className="px-3 py-2.5">Customer</th>
+                    <th className="px-3 py-2.5">City</th>
+                    <th className="px-3 py-2.5 text-right">COD</th>
+                    <th className="px-3 py-2.5">Result</th>
+                    <th className="px-3 py-2.5"><span className="sr-only">Actions</span></th>
                   </tr>
                 </thead>
                 <tbody>
                   {rows.map((r) => (
                     <tr key={r.line} className="border-t align-top">
-                      <td className="p-2">
-                        <span className="text-gray-400">{r.line}.</span> {r.order.orderRef || "—"}
+                      <td className="px-3 py-2.5">
+                        <span className="text-stone-600">{r.line}.</span> {r.order.orderRef || "—"}
                       </td>
-                      <td className="p-2">
+                      <td className="px-3 py-2.5">
                         {r.order.customerName || "—"}
-                        <div className="text-xs text-gray-500">{r.order.customerPhone}</div>
-                        <div className="max-w-60 truncate text-xs text-gray-500" title={r.order.deliveryAddress}>{r.order.deliveryAddress}</div>
+                        <div className="text-xs text-stone-600">{r.order.customerPhone}</div>
+                        <div className="max-w-60 truncate text-xs text-stone-600" title={r.order.deliveryAddress}>{r.order.deliveryAddress}</div>
                       </td>
-                      <td className="p-2">{r.order.cityName || "—"}</td>
-                      <td className="p-2 text-right">{r.order.codAmount || "—"}</td>
-                      <td className="max-w-xs p-2">
+                      <td className="px-3 py-2.5">{r.order.cityName || "—"}</td>
+                      <td className="px-3 py-2.5 text-right">{r.order.codAmount || "—"}</td>
+                      <td className="max-w-xs px-3 py-2.5">
                         <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs ${STATE_CLASS[r.state]}`}>
                           {r.state === "booking" && <Spinner />}
                           {STATE_LABEL[r.state]}
                         </span>
-                        {r.tracking && <div className="mt-1 text-xs text-green-700">Tracking: {r.tracking}</div>}
-                        {r.message && <div className="mt-1 text-xs text-red-700">{r.message}</div>}
+                        {r.tracking && <div className="mt-1 text-xs text-emerald-700">Tracking: {r.tracking}</div>}
+                        {r.message && <div className="mt-1 text-xs text-rose-700">{r.message}</div>}
                       </td>
-                      <td className="p-2 text-right">
+                      <td className="px-3 py-2.5 text-right">
                         {!locked(r) && (
-                          <button type="button" disabled={busy} onClick={() => setDraft(r)} className="inline-flex items-center gap-1 rounded border px-2 py-1 disabled:opacity-50">
+                          <button type="button" disabled={busy} onClick={() => setDraft(r)} className="btn btn-sm btn-outline">
                             <Pencil size={14} /> Edit
                           </button>
                         )}
                         {r.state === "review" && (
-                          <button type="button" disabled={busy} onClick={() => void checkStatus(r)} className="inline-flex items-center gap-1 whitespace-nowrap rounded border px-2 py-1 disabled:opacity-50">
+                          <button type="button" disabled={busy} onClick={() => void checkStatus(r)} className="btn btn-sm btn-outline">
                             {task === `status-${r.line}` && <Spinner />} Check status
                           </button>
                         )}
@@ -511,15 +510,15 @@ export function BookingPanel() {
             }}
             className="grid gap-3 sm:grid-cols-2"
           >
-            <h3 id="edit-order-title" className="font-semibold sm:col-span-2">Edit order (row {draft.line})</h3>
-            {draft.message && <p role="alert" className="rounded bg-red-50 p-3 text-sm text-red-700 sm:col-span-2">{draft.message}</p>}
+            <h3 id="edit-order-title" className="panel-title sm:col-span-2">Edit order (row {draft.line})</h3>
+            {draft.message && <p role="alert" className="notice notice-error sm:col-span-2">{draft.message}</p>}
             <OrderFields order={draft.order} onChange={(order) => setDraft({ ...draft, order })} disabled={busy} />
             <div className="flex flex-wrap justify-end gap-2 sm:col-span-2">
-              <button type="button" disabled={busy} onClick={() => setDraft(null)} className={`${btn} border`}>Cancel</button>
-              <button type="submit" disabled={busy} className={`${btn} border`}>
+              <button type="button" disabled={busy} onClick={() => setDraft(null)} className={`${btn} btn-outline`}>Cancel</button>
+              <button type="submit" disabled={busy} className={`${btn} btn-outline`}>
                 {task === "save" && <Spinner />} Save
               </button>
-              <button type="button" disabled={busy} onClick={() => void saveDraft(true)} className={`${btn} bg-green-700 text-white`}>
+              <button type="button" disabled={busy} onClick={() => void saveDraft(true)} className={`${btn} btn-gold`}>
                 {task === "savebook" ? <Spinner /> : <Truck size={16} />} Save and book
               </button>
             </div>

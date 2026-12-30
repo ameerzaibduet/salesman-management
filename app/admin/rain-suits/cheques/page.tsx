@@ -18,20 +18,20 @@ export default async function ChequesPage({ searchParams }: { searchParams: Prom
   const totAmount = rows.reduce((a, r) => a + Number(r.amount), 0);
   const totPieces = rows.reduce((a, r) => a + Number(r.pieces), 0);
   const totProfit = rows.reduce((a, r) => a + profit(r), 0);
-  const input = "w-full rounded-lg border p-2";
+  const input = "field";
 
   return (
     <>
       <Flash sp={sp} />
-      <h2 className="text-xl font-bold">Courier cheques</h2>
+      <h2 className="section-title">Courier cheques</h2>
       <div className="grid grid-cols-3 gap-3">
         <Card label="Cheques received" value={money(totAmount)} />
-        <Card label="Pieces delivered" value={String(totPieces)} />
+        <Card kind="taken" label="Pieces delivered" value={String(totPieces)} />
         <Card label="Profit from cheques" value={money(totProfit)} tone={totProfit >= 0 ? "green" : "red"} />
       </div>
 
-      <form action={addCheque} className="grid gap-3 rounded-xl border bg-white p-4 sm:grid-cols-3">
-        <h3 className="font-semibold sm:col-span-3">Add a cheque from the courier company</h3>
+      <form action={addCheque} className="grid gap-3 panel p-4 sm:grid-cols-3">
+        <h3 className="panel-title sm:col-span-3">Add a cheque from the courier company</h3>
         <label className="text-sm">Date<input type="date" name="cheque_date" defaultValue={t} required className={input} /></label>
         <label className="text-sm">Amount received (Rs.)<input type="number" name="amount" step="0.01" min="0.01" required className={input} /></label>
         <label className="text-sm">Delivered pieces<input type="number" name="pieces" step="0.01" min="0" defaultValue={0} required className={input} /></label>
@@ -41,33 +41,33 @@ export default async function ChequesPage({ searchParams }: { searchParams: Prom
         <label className="text-sm">Courier<input name="courier" className={input} /></label>
         <label className="text-sm">Cheque no. / reference<input name="reference" className={input} /></label>
         <label className="text-sm sm:col-span-3">Note<input name="note" className={input} /></label>
-        <p className="text-xs text-gray-500 sm:col-span-3">
+        <p className="text-xs text-stone-600 sm:col-span-3">
           The cost is saved with this cheque. Changing the cost later never changes older cheques.
           Profit = amount − pieces × cost.
         </p>
-        <div className="sm:col-span-3"><SubmitButton className="rounded-lg bg-black px-4 py-2 text-white">Save cheque</SubmitButton></div>
+        <div className="sm:col-span-3"><SubmitButton className="btn btn-primary">Save cheque</SubmitButton></div>
       </form>
 
-      <section className="overflow-x-auto rounded-xl border bg-white">
+      <section className="overflow-x-auto panel">
         <table className="w-full text-sm">
-          <thead className="bg-gray-50 text-left text-gray-500">
+          <thead className="table-head">
             <tr>
-              <th className="p-2">Date</th><th className="p-2">Courier / ref</th>
-              <th className="p-2 text-right">Amount</th><th className="p-2 text-right">Pieces</th>
-              <th className="p-2 text-right">Cost each</th><th className="p-2 text-right">Profit</th><th className="p-2" />
+              <th className="px-3 py-2.5">Date</th><th className="px-3 py-2.5">Courier / ref</th>
+              <th className="px-3 py-2.5 text-right">Amount</th><th className="px-3 py-2.5 text-right">Pieces</th>
+              <th className="px-3 py-2.5 text-right">Cost each</th><th className="px-3 py-2.5 text-right">Profit</th><th className="px-3 py-2.5" />
             </tr>
           </thead>
           <tbody>
-            {rows.length === 0 && <tr><td colSpan={7} className="p-4 text-center text-gray-400">No cheques yet</td></tr>}
+            {rows.length === 0 && <tr><td colSpan={7} className="p-4 text-center text-stone-600">No cheques yet</td></tr>}
             {rows.map((r) => (
               <tr key={r.id} className="border-t align-top">
-                <td className="p-2 whitespace-nowrap">{r.cheque_date}</td>
-                <td className="p-2">{[r.courier, r.reference].filter(Boolean).join(" · ")}{r.note && <div className="text-xs text-gray-500">{r.note}</div>}</td>
-                <td className="p-2 text-right">{money(r.amount)}</td>
-                <td className="p-2 text-right">{Number(r.pieces)}</td>
-                <td className="p-2 text-right">{money(r.cost_per_piece)}</td>
-                <td className="p-2 text-right font-medium">{money(profit(r))}</td>
-                <td className="p-2 text-right"><DeleteForm action={deleteCheque} id={r.id} back="/admin/rain-suits/cheques" /></td>
+                <td className="px-3 py-2.5 whitespace-nowrap">{r.cheque_date}</td>
+                <td className="px-3 py-2.5">{[r.courier, r.reference].filter(Boolean).join(" · ")}{r.note && <div className="text-xs text-stone-600">{r.note}</div>}</td>
+                <td className="px-3 py-2.5 text-right">{money(r.amount)}</td>
+                <td className="px-3 py-2.5 text-right">{Number(r.pieces)}</td>
+                <td className="px-3 py-2.5 text-right">{money(r.cost_per_piece)}</td>
+                <td className="px-3 py-2.5 text-right font-medium">{money(profit(r))}</td>
+                <td className="px-3 py-2.5 text-right"><DeleteForm action={deleteCheque} id={r.id} back="/admin/rain-suits/cheques" /></td>
               </tr>
             ))}
           </tbody>

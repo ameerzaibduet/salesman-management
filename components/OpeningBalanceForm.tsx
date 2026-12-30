@@ -24,9 +24,9 @@ export function OpeningBalanceForm({
         required
         defaultValue={amount}
         aria-label="Previous dues"
-        className={`rounded border p-1.5 text-right ${compact ? "w-32" : "w-44"}`}
+        className={`rounded-lg border px-2 py-1.5 text-right ${compact ? "w-32" : "w-44"}`}
       />
-      <SubmitButton className="rounded border px-3 py-1.5 hover:bg-gray-50">Save</SubmitButton>
+      <SubmitButton className="btn btn-sm btn-outline">Save</SubmitButton>
     </form>
   );
 }

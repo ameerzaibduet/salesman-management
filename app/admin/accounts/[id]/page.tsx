@@ -36,31 +36,31 @@ export default async function AccountPage({
     <>
       <AdminMissedAlert rows={(missed ?? []) as any[]} salesmanId={id} />
       <Flash sp={sp} />
-      <div className="rounded-xl border bg-white p-4">
-        <h2 className="text-xl font-bold">{profile.full_name}</h2>
-        <p className="text-sm text-gray-500">
+      <div className="panel p-4">
+        <h2 className="section-title">{profile.full_name}</h2>
+        <p className="text-sm text-stone-600">
           {[profile.username && `@${profile.username}`, profile.email, profile.phone].filter(Boolean).join(" · ")}
           {!profile.is_active && " · DISABLED"}
         </p>
       </div>
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Card label="Total taken" value={money(bal.total_sales)} />
-        <Card label="Total returned" value={money(bal.total_returns)} />
+        <Card kind="taken" label="Total taken" value={money(bal.total_sales)} />
+        <Card kind="returned" label="Total returned" value={money(bal.total_returns)} />
         <Card label="Total paid" value={money(bal.total_payments)} tone="green" />
         <Card label={bal.balance < 0 ? "Advance / credit" : "Remaining dues"} value={money(Math.abs(bal.balance))} tone={bal.balance > 0 ? "red" : "green"} />
       </div>
 
-      <div className="flex flex-wrap items-center gap-3 rounded-xl border bg-white p-3 text-sm">
+      <div className="flex flex-wrap items-center gap-3 panel p-3 text-sm">
         <span className="font-medium">Previous dues (before this system)</span>
         <OpeningBalanceForm salesmanId={id} amount={bal.opening_balance} back={path} />
-        <span className="text-xs text-gray-500">Positive = he owes you · negative = advance</span>
+        <span className="text-xs text-stone-600">Positive = he owes you · negative = advance</span>
       </div>
 
       <RangeFilter path={path} from={range.from} to={range.to} />
       <AccountSummary supabase={supabase} salesmanId={id} range={range} outstanding={bal.balance} pending={pending.total} />
 
-      <details className="rounded-xl border bg-white p-3">
+      <details className="panel p-3">
         <summary className="cursor-pointer font-semibold">Add entry on behalf of this salesman (saved as approved)</summary>
         <div className="mt-3 grid gap-3 xl:grid-cols-3">
           <TransactionForm type="sale" back={path} today={today()} products={products} salesmanId={id} />

@@ -20,7 +20,7 @@ export function dayLabel(d: string) {
 }
 
 const bar =
-  "flex items-center justify-between gap-3 rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-sm font-semibold text-red-800 hover:bg-red-100";
+  "flex items-center justify-between gap-3 rounded-2xl bg-rose-100 px-4 py-3 text-sm font-semibold text-rose-900 hover:bg-rose-200";
 
 /** Days still needing attention (a pending skip request is waiting for the admin, so it is not nagged). */
 export const isOpen = (r: MissedRow) => r.skip_status !== "pending";

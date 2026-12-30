@@ -9,7 +9,7 @@ import { PostexAccountForm } from "@/components/orders/PostexAccountForm";
 
 export function SetupError({ message }: { message: string }) {
   return (
-    <p role="alert" className="rounded bg-red-50 p-3 text-sm text-red-700">
+    <p role="alert" className="notice notice-error">
       Order booking is not set up yet. Run supabase/postex_orders.sql in the Supabase SQL Editor. ({message})
     </p>
   );
@@ -41,19 +41,19 @@ export async function BookingPage({
       <Flash sp={sp} />
       {info ? (
         <>
-          <details className="rounded-xl border bg-white p-4">
+          <details className="panel p-4">
             <summary className="cursor-pointer text-sm">
               <span className="font-semibold">PostEx account</span>{" "}
-              <span className="text-green-700">Connected (token ends in {info.token_last4})</span>
+              <span className="text-emerald-700">Connected (token ends in {info.token_last4})</span>
             </summary>
             <div className="mt-3"><PostexAccountForm account={info} back={path} /></div>
           </details>
           <BookingPanel />
         </>
       ) : (
-        <section className="space-y-3 rounded-xl border bg-white p-4">
-          <h2 className="font-semibold">Connect your PostEx account</h2>
-          <p className="text-sm text-gray-500">
+        <section className="space-y-3 panel p-4">
+          <h2 className="panel-title">Connect your PostEx account</h2>
+          <p className="text-sm text-stone-600">
             Paste the API token from your PostEx merchant portal. All your orders will be booked in that account.
           </p>
           <PostexAccountForm account={null} back={path} />

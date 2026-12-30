@@ -24,8 +24,11 @@ export function RangeFilter({ path, from, to, user }: { path: string; from: stri
   d30.setDate(d30.getDate() - 29);
   const last30 = d30.toISOString().slice(0, 10);
 
+  const isMonth = to === t && from === monthStart(t);
+  const is30 = to === t && from === last30 && !isMonth;
+
   const btn =
-    "inline-flex items-center justify-center gap-1.5 rounded px-3 py-1.5 disabled:cursor-wait disabled:opacity-60";
+    "btn btn-sm";
 
   return (
     <form
@@ -34,23 +37,23 @@ export function RangeFilter({ path, from, to, user }: { path: string; from: stri
         const fd = new FormData(e.currentTarget);
         go(String(fd.get("from") || from), String(fd.get("to") || to), "apply");
       }}
-      className="flex flex-wrap items-end gap-3 rounded-xl border bg-white p-3 text-sm"
+      className="flex flex-wrap items-end gap-3 panel p-3 text-sm"
     >
       <label>
         From
-        <input type="date" name="from" defaultValue={from} className="ml-2 rounded border p-1.5" />
+        <input type="date" name="from" defaultValue={from} className="ml-2 rounded-lg border p-1.5" />
       </label>
       <label>
         To
-        <input type="date" name="to" defaultValue={to} className="ml-2 rounded border p-1.5" />
+        <input type="date" name="to" defaultValue={to} className="ml-2 rounded-lg border p-1.5" />
       </label>
-      <button type="submit" disabled={pending} className={`${btn} bg-black text-white`}>
+      <button type="submit" disabled={pending} className={`${btn} btn-primary`}>
         {pending && which === "apply" && <Spinner />}Apply
       </button>
-      <button type="button" disabled={pending} onClick={() => go(monthStart(t), t, "month")} className={`${btn} border`}>
+      <button type="button" disabled={pending} aria-pressed={isMonth} onClick={() => go(monthStart(t), t, "month")} className={`${btn} ${isMonth ? "btn-gold" : "btn-outline"}`}>
         {pending && which === "month" && <Spinner />}This month
       </button>
-      <button type="button" disabled={pending} onClick={() => go(last30, t, "30")} className={`${btn} border`}>
+      <button type="button" disabled={pending} aria-pressed={is30} onClick={() => go(last30, t, "30")} className={`${btn} ${is30 ? "btn-gold" : "btn-outline"}`}>
         {pending && which === "30" && <Spinner />}Last 30 days
       </button>
     </form>

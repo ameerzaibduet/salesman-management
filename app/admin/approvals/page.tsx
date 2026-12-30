@@ -37,7 +37,7 @@ export default async function Approvals({ searchParams }: { searchParams: Promis
           <Link
             key={tab.type}
             href={`${back}?tab=${tab.type}`}
-            className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-sm ${tab.type === type ? "bg-black text-white" : "bg-white"}`}
+            className={`chip ${tab.type === type ? "chip-on" : ""}`}
           >
             {tab.label} ({counts[tab.type]})
             <LinkSpinner />
@@ -45,27 +45,27 @@ export default async function Approvals({ searchParams }: { searchParams: Promis
         ))}
       </div>
 
-      <section className="overflow-x-auto rounded-xl border bg-white">
+      <section className="overflow-x-auto panel">
         <table className="w-full text-sm">
-          <thead className="bg-gray-50 text-left text-gray-500">
+          <thead className="table-head">
             <tr>
-              <th className="p-2">Salesman</th>
-              <th className="p-2">Date</th>
-              <th className="p-2">Details</th>
-              <th className="p-2 text-right">Total</th>
-              <th className="p-2">Submitted</th>
-              <th className="p-2">Decision</th>
+              <th className="px-3 py-2.5">Salesman</th>
+              <th className="px-3 py-2.5">Date</th>
+              <th className="px-3 py-2.5">Details</th>
+              <th className="px-3 py-2.5 text-right">Total</th>
+              <th className="px-3 py-2.5">Submitted</th>
+              <th className="px-3 py-2.5">Decision</th>
             </tr>
           </thead>
           <tbody>
             {rows.length === 0 && (
-              <tr><td colSpan={6} className="p-4 text-center text-gray-400">Nothing pending</td></tr>
+              <tr><td colSpan={6} className="p-4 text-center text-stone-600">Nothing pending</td></tr>
             )}
             {rows.map((r) => (
               <tr key={r.id} className="border-t align-top">
-                <td className="p-2">{r.salesman?.full_name}</td>
-                <td className="p-2 whitespace-nowrap">{type === "payment" ? r.payment_date : r.entry_date}</td>
-                <td className="p-2">
+                <td className="px-3 py-2.5">{r.salesman?.full_name}</td>
+                <td className="px-3 py-2.5 whitespace-nowrap">{type === "payment" ? r.payment_date : r.entry_date}</td>
+                <td className="px-3 py-2.5">
                   {type === "payment" ? (
                     <>
                       <span className="capitalize">{r.payment_method}</span>
@@ -76,27 +76,27 @@ export default async function Approvals({ searchParams }: { searchParams: Promis
                       {r.product_name} — {Number(r.quantity)} × {Number(r.unit_price).toLocaleString()}
                     </>
                   )}
-                  {r.note && <div className="text-xs text-gray-500">{r.note}</div>}
+                  {r.note && <div className="text-xs text-stone-600">{r.note}</div>}
                 </td>
-                <td className="p-2 text-right font-medium">{money(type === "payment" ? r.amount : r.total)}</td>
-                <td className="p-2 whitespace-nowrap text-xs text-gray-500">
+                <td className="px-3 py-2.5 text-right font-medium">{money(type === "payment" ? r.amount : r.total)}</td>
+                <td className="px-3 py-2.5 whitespace-nowrap text-xs text-stone-600">
                   {new Date(r.created_at).toLocaleString("en-GB", { timeZone: "Asia/Karachi" })}
                 </td>
-                <td className="space-y-2 p-2">
+                <td className="space-y-2 px-3 py-2.5">
                   <form action={reviewTransaction}>
                     <input type="hidden" name="type" value={type} />
                     <input type="hidden" name="id" value={r.id} />
                     <input type="hidden" name="decision" value="approved" />
                     <input type="hidden" name="back" value={`${back}?tab=${type}`} />
-                    <SubmitButton className="rounded bg-green-600 px-3 py-1 text-white">Approve</SubmitButton>
+                    <SubmitButton className="btn btn-sm btn-success">Approve</SubmitButton>
                   </form>
                   <form action={reviewTransaction} className="flex gap-1">
                     <input type="hidden" name="type" value={type} />
                     <input type="hidden" name="id" value={r.id} />
                     <input type="hidden" name="decision" value="rejected" />
                     <input type="hidden" name="back" value={`${back}?tab=${type}`} />
-                    <input name="reason" required placeholder="Reason" className="w-32 rounded border p-1" />
-                    <SubmitButton className="rounded bg-red-600 px-3 py-1 text-white">Reject</SubmitButton>
+                    <input name="reason" required placeholder="Reason" className="w-32 rounded-lg border px-2 py-1.5" />
+                    <SubmitButton className="btn btn-sm btn-danger">Reject</SubmitButton>
                   </form>
                 </td>
               </tr>

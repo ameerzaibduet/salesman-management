@@ -17,45 +17,45 @@ export default async function MissedPage({ searchParams }: { searchParams: Promi
     <>
       <Flash sp={sp} />
       <div className="flex items-center justify-between">
-        <h2 className="text-xl font-bold">Days with no entry ({open})</h2>
-        <Link href="/salesman/dashboard" className="text-sm text-blue-600">← Dashboard</Link>
+        <h2 className="section-title">Days with no entry ({open})</h2>
+        <Link href="/salesman/dashboard" className="text-sm link">← Dashboard</Link>
       </div>
-      <p className="text-sm text-gray-500">
+      <p className="text-sm text-stone-600">
         Add the missing entries using the matching date on the forms, or skip the day with a reason and the admin
         will confirm it. Sundays and holidays set by the admin are not counted.
       </p>
 
-      <section className="overflow-x-auto rounded-xl border bg-white">
+      <section className="overflow-x-auto panel">
         <table className="w-full text-sm">
-          <thead className="bg-gray-50 text-left text-gray-500">
-            <tr><th className="p-2">Date</th><th className="p-2">Add entry</th><th className="p-2">Skip this day</th></tr>
+          <thead className="table-head">
+            <tr><th className="px-3 py-2.5">Date</th><th className="px-3 py-2.5">Add entry</th><th className="px-3 py-2.5">Skip this day</th></tr>
           </thead>
           <tbody>
             {rows.length === 0 && (
-              <tr><td colSpan={3} className="p-4 text-center text-green-600">No missed days. Well done!</td></tr>
+              <tr><td colSpan={3} className="p-4 text-center text-emerald-700">No missed days. Well done!</td></tr>
             )}
             {rows.map((r) => (
               <tr key={r.missed_date} className="border-t align-top">
-                <td className="p-2 font-medium whitespace-nowrap">{dayLabel(r.missed_date)}</td>
-                <td className="space-x-3 p-2 whitespace-nowrap">
-                  <Link href="/salesman/sales" className="text-blue-600">Taken</Link>
-                  <Link href="/salesman/returns" className="text-blue-600">Return</Link>
-                  <Link href="/salesman/payments" className="text-blue-600">Payment</Link>
+                <td className="px-3 py-2.5 font-medium whitespace-nowrap">{dayLabel(r.missed_date)}</td>
+                <td className="space-x-3 px-3 py-2.5 whitespace-nowrap">
+                  <Link href="/salesman/sales" className="link">Taken</Link>
+                  <Link href="/salesman/returns" className="link">Return</Link>
+                  <Link href="/salesman/payments" className="link">Payment</Link>
                 </td>
-                <td className="p-2">
+                <td className="px-3 py-2.5">
                   {r.skip_status === "pending" ? (
                     <span className="rounded-full bg-yellow-100 px-2 py-0.5 text-xs text-yellow-800">
                       Waiting for admin — “{r.skip_reason}”
                     </span>
                   ) : r.skip_status === "rejected" ? (
-                    <span className="text-xs text-red-600">
+                    <span className="text-xs text-rose-700">
                       Skip rejected{r.skip_rejection ? `: ${r.skip_rejection}` : ""}. Please add the entry.
                     </span>
                   ) : (
                     <form action={requestSkip} className="flex gap-1">
                       <input type="hidden" name="date" value={r.missed_date} />
-                      <input name="reason" required minLength={3} placeholder="Reason" className="w-32 rounded border p-1 sm:w-48" />
-                      <SubmitButton className="rounded border px-2 py-1">Skip</SubmitButton>
+                      <input name="reason" required minLength={3} placeholder="Reason" className="w-32 rounded-lg border px-2 py-1.5 sm:w-48" />
+                      <SubmitButton className="btn btn-sm btn-outline">Skip</SubmitButton>
                     </form>
                   )}
                 </td>

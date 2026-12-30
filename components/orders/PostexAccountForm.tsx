@@ -34,12 +34,12 @@ export function PostexAccountForm({ account, back, userId }: { account: AccountI
             className="block w-36 rounded-lg border p-2"
           />
         </label>
-        <SubmitButton className="rounded-lg bg-black px-4 py-2 text-white">{account ? "Update" : "Connect"}</SubmitButton>
+        <SubmitButton className="btn btn-primary">{account ? "Update" : "Connect"}</SubmitButton>
       </form>
       {account && (
         <form action={removePostexAccount}>
           {owner}
-          <SubmitButton className="rounded-lg border px-3 py-2 text-red-600" confirmText="Remove this PostEx token? Orders cannot be booked until a new one is added.">
+          <SubmitButton className="btn btn-outline text-rose-700" confirmText="Remove this PostEx token? Orders cannot be booked until a new one is added.">
             Remove
           </SubmitButton>
         </form>

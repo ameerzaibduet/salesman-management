@@ -2,6 +2,8 @@ import type { Config } from "tailwindcss";
 
 export default {
   darkMode: ["class"],
+  // Built in code as `kind-${type}`, so Tailwind cannot find them by itself.
+  safelist: ["kind-sale", "kind-return", "kind-payment"],
   content: [
     "./pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./components/**/*.{js,ts,jsx,tsx,mdx}",
@@ -10,7 +12,14 @@ export default {
   ],
   theme: {
     extend: {
+      fontFamily: { display: ["var(--font-display)", "sans-serif"] },
       colors: {
+        canvas: "#eff6f1",
+        brand: {
+          50: "#eef7f1", 100: "#d7ecdf", 200: "#b0d9c0", 600: "#16704c",
+          700: "#125a3e", 800: "#0f3d2e", 900: "#0a2b20",
+        },
+        gold: { 100: "#fbefd2", 400: "#e7b95a", 500: "#d9a441" },
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
         card: {

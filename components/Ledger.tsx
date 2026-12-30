@@ -53,71 +53,71 @@ export async function Ledger({
     })
   );
 
-  const grid = columns === 3 ? "grid gap-4 xl:grid-cols-3" : "grid gap-4";
+  const grid = columns === 3 ? "grid gap-4 2xl:grid-cols-3" : "grid gap-4";
 
   return (
     <div className={grid}>
       {blocks.map(({ type, page, rows, count }) => {
         const lastPage = Math.max(0, Math.ceil(count / PAGE_SIZE) - 1);
         return (
-          <section key={type} className="overflow-x-auto rounded-xl border bg-white">
-            <h3 className="border-b p-3 font-semibold">
-              {TITLE[type]} <span className="text-sm font-normal text-gray-500">({count})</span>
+          <section key={type} className="overflow-x-auto panel">
+            <h3 className={`panel-head kind-${type}`}>
+              {TITLE[type]} <span className="text-sm font-normal opacity-90">({count})</span>
             </h3>
             <table className="w-full text-sm">
-              <thead className="bg-gray-50 text-left text-gray-500">
+              <thead className="table-head">
                 <tr>
-                  <th className="p-2">Date</th>
+                  <th className="px-3 py-2.5">Date</th>
                   {type === "payment" ? (
-                    <th className="p-2">Method</th>
+                    <th className="px-3 py-2.5">Method</th>
                   ) : (
                     <>
-                      <th className="p-2">Product</th>
-                      <th className="p-2 text-right">Qty × Price</th>
+                      <th className="px-3 py-2.5">Product</th>
+                      <th className="px-3 py-2.5 text-right">Qty × Price</th>
                     </>
                   )}
-                  <th className="p-2 text-right">Total</th>
-                  <th className="p-2">Status</th>
-                  {(admin || own) && <th className="p-2" />}
+                  <th className="px-3 py-2.5 text-right">Total</th>
+                  <th className="px-3 py-2.5">Status</th>
+                  {(admin || own) && <th className="px-3 py-2.5" />}
                 </tr>
               </thead>
               <tbody>
                 {rows.length === 0 && (
                   <tr>
-                    <td colSpan={6} className="p-4 text-center text-gray-400">
+                    <td colSpan={6} className="p-4 text-center text-stone-600">
                       No records
                     </td>
                   </tr>
                 )}
                 {rows.map((r) => (
                   <tr key={r.id} className="border-t align-top">
-                    <td className="p-2 whitespace-nowrap">{type === "payment" ? r.payment_date : r.entry_date}</td>
+                    <td className="px-3 py-2.5 whitespace-nowrap">{type === "payment" ? r.payment_date : r.entry_date}</td>
                     {type === "payment" ? (
-                      <td className="p-2 capitalize">
+                      <td className="px-3 py-2.5 capitalize">
                         {r.payment_method}
-                        {r.reference ? <div className="text-xs text-gray-400">{r.reference}</div> : null}
+                        {r.reference ? <div className="text-xs text-stone-600">{r.reference}</div> : null}
                       </td>
                     ) : (
                       <>
-                        <td className="p-2">{r.product_name}</td>
-                        <td className="p-2 text-right whitespace-nowrap">
+                        <td className="px-3 py-2.5">{r.product_name}</td>
+                        <td className="px-3 py-2.5 text-right whitespace-nowrap">
                           {Number(r.quantity)} × {Number(r.unit_price).toLocaleString()}
                         </td>
                       </>
                     )}
-                    <td className="p-2 text-right font-medium">{money(type === "payment" ? r.amount : r.total)}</td>
-                    <td className="p-2">
+                    <td className="px-3 py-2.5 text-right font-medium">{money(type === "payment" ? r.amount : r.total)}</td>
+                    <td className="px-3 py-2.5">
                       <Badge status={r.status} />
                       {r.status === "rejected" && r.rejection_reason ? (
-                        <div className="mt-1 text-xs text-red-600">{r.rejection_reason}</div>
+                        <div className="mt-1 text-xs text-rose-700">{r.rejection_reason}</div>
                       ) : null}
                     </td>
                     {(admin || own) &&
                       (admin || r.status !== "approved" ? (
-                        <td className="p-2 whitespace-nowrap">
+                        <td className="px-3 py-2.5 whitespace-nowrap">
                           <Link
                             href={`${admin ? "/admin/edit" : "/salesman/edit"}/${type}/${r.id}?back=${encodeURIComponent(path)}`}
-                            className="mr-2 text-blue-600"
+                            className="mr-2 link"
                           >
                             Edit
                           </Link>
@@ -125,11 +125,11 @@ export async function Ledger({
                             <input type="hidden" name="type" value={type} />
                             <input type="hidden" name="id" value={r.id} />
                             <input type="hidden" name="back" value={path} />
-                            <SubmitButton className="text-red-600" confirmText="Delete this entry?">Delete</SubmitButton>
+                            <SubmitButton className="text-rose-700" confirmText="Delete this entry?">Delete</SubmitButton>
                           </form>
                         </td>
                       ) : (
-                        <td className="p-2 text-xs text-gray-400">Locked</td>
+                        <td className="px-3 py-2.5 text-xs text-stone-600">Locked</td>
                       ))}
                   </tr>
                 ))}
@@ -137,17 +137,17 @@ export async function Ledger({
             </table>
             <div className="flex items-center justify-between border-t p-2 text-sm">
               {page > 0 ? (
-                <Link href={hrefWith(path, sp, { [PAGE_KEY[type]]: page - 1 })} className="inline-flex items-center gap-1.5 rounded border px-2 py-1">
+                <Link href={hrefWith(path, sp, { [PAGE_KEY[type]]: page - 1 })} className="btn btn-sm btn-outline">
                   Previous <LinkSpinner />
                 </Link>
               ) : (
                 <span />
               )}
-              <span className="text-gray-500">
+              <span className="text-stone-600">
                 Page {page + 1} / {lastPage + 1}
               </span>
               {page < lastPage ? (
-                <Link href={hrefWith(path, sp, { [PAGE_KEY[type]]: page + 1 })} className="inline-flex items-center gap-1.5 rounded border px-2 py-1">
+                <Link href={hrefWith(path, sp, { [PAGE_KEY[type]]: page + 1 })} className="btn btn-sm btn-outline">
                   Next <LinkSpinner />
                 </Link>
               ) : (

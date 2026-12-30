@@ -34,12 +34,12 @@ export default async function SalesmanEditPage({
   return (
     <div className="mx-auto max-w-2xl space-y-4">
       <Flash sp={sp} />
-      <p className="text-sm text-gray-500">
+      <p className="text-sm text-stone-600">
         {row.status === "rejected" && row.rejection_reason ? (
-          <span className="mb-2 block rounded bg-red-50 p-2 text-red-700">Rejected: {row.rejection_reason}</span>
+          <span className="mb-2 block rounded bg-rose-50 p-2 text-rose-700">Rejected: {row.rejection_reason}</span>
         ) : null}
         After you save, this entry goes to the admin for approval again.{" "}
-        <Link href={back} className="text-blue-600">← Back</Link>
+        <Link href={back} className="link">← Back</Link>
       </p>
       <TransactionForm
         type={type}
