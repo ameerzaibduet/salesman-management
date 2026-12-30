@@ -18,7 +18,7 @@ export default async function InvestmentsPage({ searchParams }: { searchParams: 
     <>
       <Flash sp={sp} />
       <h2 className="section-title">Investment</h2>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+      <div className="cards grid grid-cols-2 gap-3 sm:grid-cols-3">
         <Card label="Total investment" value={money(total)} />
       </div>
       <form action={addInvestment} className="grid gap-3 panel p-4 sm:grid-cols-4">
@@ -36,7 +36,7 @@ export default async function InvestmentsPage({ searchParams }: { searchParams: 
         <div className="sm:col-span-4"><SubmitButton className="btn btn-primary">Save investment</SubmitButton></div>
       </form>
       <section className="overflow-x-auto panel">
-        <table className="w-full text-sm">
+        <table className="stack w-full text-sm">
           <thead className="table-head">
             <tr><th className="px-3 py-2.5">Date</th><th className="px-3 py-2.5">Added by</th><th className="px-3 py-2.5">Note</th><th className="px-3 py-2.5 text-right">Amount</th><th className="px-3 py-2.5" /></tr>
           </thead>
@@ -44,11 +44,11 @@ export default async function InvestmentsPage({ searchParams }: { searchParams: 
             {rows.length === 0 && <tr><td colSpan={5} className="p-4 text-center text-stone-600">No investment recorded</td></tr>}
             {rows.map((r) => (
               <tr key={r.id} className="border-t">
-                <td className="px-3 py-2.5 whitespace-nowrap">{r.invest_date}</td>
-                <td className="px-3 py-2.5">{r.partner ? PARTNER_NAMES[r.partner] : "—"}</td>
-                <td className="px-3 py-2.5">{r.note}</td>
-                <td className="px-3 py-2.5 text-right font-medium">{money(r.amount)}</td>
-                <td className="px-3 py-2.5 text-right"><DeleteForm action={deleteInvestment} id={r.id} back="/admin/rain-suits/investments" /></td>
+                <td data-full className="px-3 py-2.5 whitespace-nowrap">{r.invest_date}</td>
+                <td data-label="Added by" className="px-3 py-2.5">{r.partner ? PARTNER_NAMES[r.partner] : "—"}</td>
+                <td data-label="Note" className="px-3 py-2.5">{r.note}</td>
+                <td data-label="Amount" className="px-3 py-2.5 text-right font-medium">{money(r.amount)}</td>
+                <td data-full className="px-3 py-2.5 text-right"><DeleteForm action={deleteInvestment} id={r.id} back="/admin/rain-suits/investments" /></td>
               </tr>
             ))}
           </tbody>

@@ -26,7 +26,7 @@ export default async function ExpensesPage({ searchParams }: { searchParams: Pro
     <>
       <Flash sp={sp} />
       <h2 className="section-title">Expenses</h2>
-      <div className="grid grid-cols-3 gap-3">
+      <div className="cards grid grid-cols-2 gap-3 sm:grid-cols-3">
         <Card kind="pending" label="Other expenses" value={money(t0.other_exp)} />
         <Card kind="returned" label="Material expenses" value={money(t0.material_exp)} />
         <Card kind="taken" label="Ads expenses" value={money(t0.ads_exp)} />
@@ -50,7 +50,7 @@ export default async function ExpensesPage({ searchParams }: { searchParams: Pro
         <div className="sm:col-span-4"><SubmitButton className="btn btn-primary">Save expense</SubmitButton></div>
       </form>
 
-      <div className="flex gap-2 text-sm">
+      <div className="no-scrollbar flex gap-2 overflow-x-auto text-sm">
         {[["", "All"], ["other", "Other"], ["material", "Material"], ["ads", "Ads"]].map(([v, l]) => (
           <Link key={v} href={v ? `/admin/rain-suits/expenses?cat=${v}` : "/admin/rain-suits/expenses"}
             className={`chip ${(cat ?? "") === v ? "chip-on" : ""}`}>{l}<LinkSpinner /></Link>
@@ -58,7 +58,7 @@ export default async function ExpensesPage({ searchParams }: { searchParams: Pro
       </div>
 
       <section className="overflow-x-auto panel">
-        <table className="w-full text-sm">
+        <table className="stack w-full text-sm">
           <thead className="table-head">
             <tr><th className="px-3 py-2.5">Date</th><th className="px-3 py-2.5">Type</th><th className="px-3 py-2.5">Reason</th><th className="px-3 py-2.5 text-right">Amount</th><th className="px-3 py-2.5" /></tr>
           </thead>
@@ -66,11 +66,11 @@ export default async function ExpensesPage({ searchParams }: { searchParams: Pro
             {rows.length === 0 && <tr><td colSpan={5} className="p-4 text-center text-stone-600">No expenses</td></tr>}
             {rows.map((r) => (
               <tr key={r.id} className="border-t">
-                <td className="px-3 py-2.5 whitespace-nowrap">{r.expense_date}</td>
-                <td className="px-3 py-2.5">{LABEL[r.category]}</td>
-                <td className="px-3 py-2.5">{r.reason}</td>
-                <td className="px-3 py-2.5 text-right font-medium">{money(r.amount)}</td>
-                <td className="px-3 py-2.5 text-right"><DeleteForm action={deleteExpense} id={r.id} back="/admin/rain-suits/expenses" /></td>
+                <td data-full className="px-3 py-2.5 whitespace-nowrap">{r.expense_date}</td>
+                <td data-label="Type" className="px-3 py-2.5">{LABEL[r.category]}</td>
+                <td data-label="Reason" className="px-3 py-2.5">{r.reason}</td>
+                <td data-label="Amount" className="px-3 py-2.5 text-right font-medium">{money(r.amount)}</td>
+                <td data-full className="px-3 py-2.5 text-right"><DeleteForm action={deleteExpense} id={r.id} back="/admin/rain-suits/expenses" /></td>
               </tr>
             ))}
           </tbody>

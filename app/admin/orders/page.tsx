@@ -49,7 +49,7 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
           );
         })}
       </div>
-      <div className="grid gap-3 sm:grid-cols-3">
+      <div className="cards grid grid-cols-2 gap-3 sm:grid-cols-3">
         <Card kind="taken" label="Booked orders" value={sum("booked").toLocaleString()} />
         <Card kind="paid" label="Booked COD amount" value={money(sum("cod"))} />
         <Card label="Not booked / to check" value={sum("attention").toLocaleString()} tone={sum("attention") ? "red" : undefined} />

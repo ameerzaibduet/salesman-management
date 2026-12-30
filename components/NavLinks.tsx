@@ -50,9 +50,9 @@ const ICONS: Record<string, LucideIcon> = {
   investments: Sprout,
   labour: Scissors,
 };
-const iconFor = (href: string) => ICONS[href.split("/").pop() ?? ""] ?? LayoutDashboard;
+export const iconFor = (href: string) => ICONS[href.split("/").pop() ?? ""] ?? LayoutDashboard;
 
-function activeLink(links: NavItem[], path: string) {
+export function activeLink(links: NavItem[], path: string) {
   return links
     .filter((l) => path === l.href || path.startsWith(l.href + "/"))
     .sort((a, b) => b.href.length - a.href.length)[0];

@@ -34,7 +34,7 @@ export default async function LabourDetail({
         <h2 className="section-title">{bal.full_name}</h2>
         <Link href="/admin/rain-suits/labour" className="text-sm link">← All labour</Link>
       </div>
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div className="cards grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Card kind="taken" label="Pieces stitched" value={String(Number(bal.pieces))} />
         <Card kind="pending" label="Total earned" value={money(bal.earned)} />
         <Card label="Taken so far" value={money(bal.paid)} tone="green" />
@@ -66,7 +66,7 @@ export default async function LabourDetail({
       <div className="grid gap-4 lg:grid-cols-2">
         <section className="overflow-x-auto panel">
           <h3 className="panel-head">Work done</h3>
-          <table className="w-full text-sm">
+          <table className="stack w-full text-sm">
             <thead className="table-head">
               <tr><th className="px-3 py-2.5">Date</th><th className="px-3 py-2.5 text-right">Pieces × price</th><th className="px-3 py-2.5 text-right">Total</th><th className="px-3 py-2.5" /></tr>
             </thead>
@@ -74,10 +74,10 @@ export default async function LabourDetail({
               {(work ?? []).length === 0 && <tr><td colSpan={4} className="p-4 text-center text-stone-600">No work yet</td></tr>}
               {(work ?? []).map((w: any) => (
                 <tr key={w.id} className="border-t">
-                  <td className="px-3 py-2.5 whitespace-nowrap">{w.work_date}{w.note && <div className="text-xs text-stone-600">{w.note}</div>}</td>
-                  <td className="px-3 py-2.5 text-right whitespace-nowrap">{Number(w.pieces)} × {Number(w.rate).toLocaleString()}</td>
-                  <td className="px-3 py-2.5 text-right font-medium">{money(w.total)}</td>
-                  <td className="px-3 py-2.5 text-right"><DeleteForm action={deleteLabourWork} id={w.id} back={back} /></td>
+                  <td data-full className="px-3 py-2.5 whitespace-nowrap">{w.work_date}{w.note && <div className="text-xs text-stone-600">{w.note}</div>}</td>
+                  <td data-label="Pieces × price" className="px-3 py-2.5 text-right whitespace-nowrap">{Number(w.pieces)} × {Number(w.rate).toLocaleString()}</td>
+                  <td data-label="Total" className="px-3 py-2.5 text-right font-medium">{money(w.total)}</td>
+                  <td data-full className="px-3 py-2.5 text-right"><DeleteForm action={deleteLabourWork} id={w.id} back={back} /></td>
                 </tr>
               ))}
             </tbody>
@@ -85,7 +85,7 @@ export default async function LabourDetail({
         </section>
         <section className="overflow-x-auto panel">
           <h3 className="panel-head">Amount taken</h3>
-          <table className="w-full text-sm">
+          <table className="stack w-full text-sm">
             <thead className="table-head">
               <tr><th className="px-3 py-2.5">Date</th><th className="px-3 py-2.5">Note</th><th className="px-3 py-2.5 text-right">Amount</th><th className="px-3 py-2.5" /></tr>
             </thead>
@@ -93,10 +93,10 @@ export default async function LabourDetail({
               {(pays ?? []).length === 0 && <tr><td colSpan={4} className="p-4 text-center text-stone-600">Nothing taken yet</td></tr>}
               {(pays ?? []).map((p: any) => (
                 <tr key={p.id} className="border-t">
-                  <td className="px-3 py-2.5 whitespace-nowrap">{p.pay_date}</td>
-                  <td className="px-3 py-2.5">{p.note}</td>
-                  <td className="px-3 py-2.5 text-right font-medium">{money(p.amount)}</td>
-                  <td className="px-3 py-2.5 text-right"><DeleteForm action={deleteLabourPayment} id={p.id} back={back} /></td>
+                  <td data-full className="px-3 py-2.5 whitespace-nowrap">{p.pay_date}</td>
+                  <td data-label="Note" className="px-3 py-2.5">{p.note}</td>
+                  <td data-label="Amount" className="px-3 py-2.5 text-right font-medium">{money(p.amount)}</td>
+                  <td data-full className="px-3 py-2.5 text-right"><DeleteForm action={deleteLabourPayment} id={p.id} back={back} /></td>
                 </tr>
               ))}
             </tbody>

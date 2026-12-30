@@ -21,9 +21,9 @@ export default async function LoginPage({
   const message = error ? ERRORS[error] : undefined;
 
   return (
-    <main className={`${sans.className} grid min-h-screen bg-white text-stone-900 lg:grid-cols-[1.05fr_1fr]`}>
+    <main className={`${sans.className} grid min-h-svh grid-rows-[auto_1fr] bg-white text-stone-900 lg:grid-cols-[1.05fr_1fr] lg:grid-rows-1`}>
       {/* Brand side */}
-      <aside className="relative flex flex-col justify-between overflow-hidden bg-[#0f3d2e] px-8 py-10 text-[#f2efe4] lg:px-14 lg:py-14">
+      <aside className="relative flex flex-col justify-between overflow-hidden bg-[#0f3d2e] px-6 py-6 text-[#f2efe4] lg:px-14 lg:py-14">
         {/* diamond lattice */}
         <div
           aria-hidden
@@ -42,7 +42,7 @@ export default async function LoginPage({
           <p lang="ur" dir="rtl" className={`${urdu.className} text-left text-[3.4rem] leading-[1.9] text-[#e7b95a] lg:text-[6.5rem] lg:leading-[1.8]`}>
             بن وطن
           </p>
-          <p className="-mt-2 text-xl font-semibold tracking-wide lg:-mt-4 lg:text-2xl">Bin Watan</p>
+          <p className="mt-2 text-xl font-semibold tracking-wide lg:mt-4 lg:text-2xl">Bin Watan</p>
         </div>
 
         <div className="relative mt-10 hidden max-w-md lg:block">
@@ -56,7 +56,7 @@ export default async function LoginPage({
       </aside>
 
       {/* Form side */}
-      <section className="flex items-center justify-center px-6 py-12 sm:px-10">
+      <section className="flex items-start justify-center px-6 py-8 sm:px-10 lg:items-center lg:py-12">
         <form action={login} className="w-full max-w-sm">
           <h1 className="text-3xl font-semibold tracking-tight">Sign in</h1>
           <p className="mt-2 text-stone-600">Use the email and password the admin gave you.</p>

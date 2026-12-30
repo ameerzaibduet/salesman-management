@@ -64,7 +64,7 @@ export async function Ledger({
             <h3 className={`panel-head kind-${type}`}>
               {TITLE[type]} <span className="text-sm font-normal opacity-90">({count})</span>
             </h3>
-            <table className="w-full text-sm">
+            <table className="stack w-full text-sm">
               <thead className="table-head">
                 <tr>
                   <th className="px-3 py-2.5">Date</th>
@@ -91,22 +91,22 @@ export async function Ledger({
                 )}
                 {rows.map((r) => (
                   <tr key={r.id} className="border-t align-top">
-                    <td className="px-3 py-2.5 whitespace-nowrap">{type === "payment" ? r.payment_date : r.entry_date}</td>
+                    <td data-full className="px-3 py-2.5 whitespace-nowrap">{type === "payment" ? r.payment_date : r.entry_date}</td>
                     {type === "payment" ? (
-                      <td className="px-3 py-2.5 capitalize">
+                      <td data-label="Method" className="px-3 py-2.5 capitalize">
                         {r.payment_method}
                         {r.reference ? <div className="text-xs text-stone-600">{r.reference}</div> : null}
                       </td>
                     ) : (
                       <>
-                        <td className="px-3 py-2.5">{r.product_name}</td>
-                        <td className="px-3 py-2.5 text-right whitespace-nowrap">
+                        <td data-label="Product" className="px-3 py-2.5">{r.product_name}</td>
+                        <td data-label="Qty × Price" className="px-3 py-2.5 text-right whitespace-nowrap">
                           {Number(r.quantity)} × {Number(r.unit_price).toLocaleString()}
                         </td>
                       </>
                     )}
-                    <td className="px-3 py-2.5 text-right font-medium">{money(type === "payment" ? r.amount : r.total)}</td>
-                    <td className="px-3 py-2.5">
+                    <td data-label="Total" className="px-3 py-2.5 text-right font-medium">{money(type === "payment" ? r.amount : r.total)}</td>
+                    <td data-label="Status" className="px-3 py-2.5">
                       <Badge status={r.status} />
                       {r.status === "rejected" && r.rejection_reason ? (
                         <div className="mt-1 text-xs text-rose-700">{r.rejection_reason}</div>
@@ -114,7 +114,7 @@ export async function Ledger({
                     </td>
                     {(admin || own) &&
                       (admin || r.status !== "approved" ? (
-                        <td className="px-3 py-2.5 whitespace-nowrap">
+                        <td data-full className="px-3 py-2.5 whitespace-nowrap">
                           <Link
                             href={`${admin ? "/admin/edit" : "/salesman/edit"}/${type}/${r.id}?back=${encodeURIComponent(path)}`}
                             className="mr-2 link"
@@ -129,7 +129,7 @@ export async function Ledger({
                           </form>
                         </td>
                       ) : (
-                        <td className="px-3 py-2.5 text-xs text-stone-600">Locked</td>
+                        <td data-full className="px-3 py-2.5 text-xs text-stone-600">Locked</td>
                       ))}
                   </tr>
                 ))}

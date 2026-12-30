@@ -13,7 +13,7 @@ export default async function LabourDashboard() {
 
   return (
     <>
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div className="cards grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Card kind="taken" label="Pieces stitched" value={String(Number(bal?.pieces ?? 0))} />
         <Card kind="pending" label="Total earned" value={money(bal?.earned)} />
         <Card label="Amount taken" value={money(bal?.paid)} tone="green" />

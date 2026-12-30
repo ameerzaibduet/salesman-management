@@ -72,6 +72,19 @@
   .app :is(input:not([type="checkbox"], [type="radio"], [type="file"]), select, textarea) {
     @apply border-input bg-white transition-shadow focus:border-brand-600 focus:outline-none focus:ring-4 focus:ring-brand-600/15;
   }
+  /* Phones: 16px text stops iPhones zooming into a field; buttons get a finger-sized height. */
+  @media (max-width: 767px) {
+    .app :is(input:not([type="checkbox"], [type="radio"], [type="file"]), select, textarea) {
+      @apply min-h-11 text-base;
+    }
+    .app :is(.btn, .chip) {
+      @apply min-h-11;
+    }
+    .app :is(td, form) > button:not(.btn),
+    .app td > a.link {
+      @apply inline-flex min-h-10 min-w-10 items-center;
+    }
+  }
   .app input[type="checkbox"] {
     accent-color: #16704c;
   }
@@ -147,6 +160,49 @@
   }
   .table-foot {
     @apply border-t-2 border-gold-400 bg-gold-100 font-semibold text-brand-900;
+  }
+
+  /* Phones: a card left alone on the last row takes the full width. */
+  @media (max-width: 639px) {
+    .cards > :last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  /* Phones: each table row becomes a card. The labels come from data-label on the cells. */
+  @media (max-width: 767px) {
+    .stack,
+    .stack :is(tbody, tfoot) {
+      display: block;
+    }
+    .stack thead {
+      display: none;
+    }
+    .stack tr {
+      @apply grid grid-cols-2 gap-x-3 gap-y-2.5 p-3;
+    }
+    .stack :is(tbody, tfoot) td {
+      @apply block min-w-0 max-w-none whitespace-normal break-words p-0 text-left;
+    }
+    .stack td:is([data-full], [colspan]) {
+      grid-column: 1 / -1;
+    }
+    .stack tbody td[colspan] {
+      @apply py-3 text-center;
+    }
+    .stack td:empty {
+      display: none;
+    }
+    .stack td[data-label]::before {
+      content: attr(data-label);
+      @apply block text-xs font-normal normal-case text-stone-600;
+    }
+    .stack td[data-full]:first-child {
+      @apply text-base font-semibold;
+    }
+    .stack td form.flex > input:not([type="hidden"]) {
+      @apply w-full min-w-0 flex-1;
+    }
   }
 
   .field {

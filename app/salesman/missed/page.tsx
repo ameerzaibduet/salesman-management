@@ -26,7 +26,7 @@ export default async function MissedPage({ searchParams }: { searchParams: Promi
       </p>
 
       <section className="overflow-x-auto panel">
-        <table className="w-full text-sm">
+        <table className="stack w-full text-sm">
           <thead className="table-head">
             <tr><th className="px-3 py-2.5">Date</th><th className="px-3 py-2.5">Add entry</th><th className="px-3 py-2.5">Skip this day</th></tr>
           </thead>
@@ -36,13 +36,13 @@ export default async function MissedPage({ searchParams }: { searchParams: Promi
             )}
             {rows.map((r) => (
               <tr key={r.missed_date} className="border-t align-top">
-                <td className="px-3 py-2.5 font-medium whitespace-nowrap">{dayLabel(r.missed_date)}</td>
-                <td className="space-x-3 px-3 py-2.5 whitespace-nowrap">
+                <td data-full className="px-3 py-2.5 font-medium whitespace-nowrap">{dayLabel(r.missed_date)}</td>
+                <td data-full data-label="Add entry" className="space-x-3 px-3 py-2.5 whitespace-nowrap">
                   <Link href="/salesman/sales" className="link">Taken</Link>
                   <Link href="/salesman/returns" className="link">Return</Link>
                   <Link href="/salesman/payments" className="link">Payment</Link>
                 </td>
-                <td className="px-3 py-2.5">
+                <td data-full data-label="Skip this day" className="px-3 py-2.5">
                   {r.skip_status === "pending" ? (
                     <span className="rounded-full bg-yellow-100 px-2 py-0.5 text-xs text-yellow-800">
                       Waiting for admin — “{r.skip_reason}”

@@ -60,14 +60,14 @@ export default async function AdminMissedPage({ searchParams }: { searchParams: 
       {waiting.length > 0 && (
         <section className="overflow-x-auto panel ring-2 ring-gold-400">
           <h3 className="panel-head bg-gold-100">Skip requests waiting for you ({waiting.length})</h3>
-          <table className="w-full text-sm">
+          <table className="stack w-full text-sm">
             <tbody>
               {waiting.map((r) => (
                 <tr key={r.salesman_id + r.missed_date} className="border-t align-top">
-                  <td className="px-3 py-2.5 font-medium">{r.full_name}</td>
-                  <td className="px-3 py-2.5 whitespace-nowrap">{dayLabel(r.missed_date)}</td>
-                  <td className="px-3 py-2.5">“{r.skip_reason}”</td>
-                  <td className="space-y-2 px-3 py-2.5">
+                  <td data-full className="px-3 py-2.5 font-medium">{r.full_name}</td>
+                  <td data-label="Date" className="px-3 py-2.5 whitespace-nowrap">{dayLabel(r.missed_date)}</td>
+                  <td data-label="Reason" className="px-3 py-2.5">“{r.skip_reason}”</td>
+                  <td data-full className="space-y-2 px-3 py-2.5">
                     <form action={ignoreDay}>
                       <input type="hidden" name="salesman_id" value={r.salesman_id} />
                       <input type="hidden" name="date" value={r.missed_date} />
@@ -138,17 +138,17 @@ export default async function AdminMissedPage({ searchParams }: { searchParams: 
 
       <section className="overflow-x-auto panel">
         <h3 className="panel-head">Ignored / approved skip days (latest 100)</h3>
-        <table className="w-full text-sm">
+        <table className="stack w-full text-sm">
           <tbody>
             {(ignored ?? []).length === 0 && (
               <tr><td className="p-4 text-center text-stone-600">None</td></tr>
             )}
             {(ignored ?? []).map((r: any) => (
               <tr key={r.id} className="border-t">
-                <td className="px-3 py-2.5">{r.salesman?.full_name}</td>
-                <td className="px-3 py-2.5 whitespace-nowrap">{dayLabel(r.skip_date)}</td>
-                <td className="px-3 py-2.5 text-stone-600">{r.reason}</td>
-                <td className="px-3 py-2.5 text-right">
+                <td data-full className="px-3 py-2.5">{r.salesman?.full_name}</td>
+                <td data-label="Date" className="px-3 py-2.5 whitespace-nowrap">{dayLabel(r.skip_date)}</td>
+                <td data-label="Reason" className="px-3 py-2.5 text-stone-600">{r.reason}</td>
+                <td data-full className="px-3 py-2.5 text-right">
                   <form action={undoSkip}>
                     <input type="hidden" name="id" value={r.id} />
                     <input type="hidden" name="back" value={back} />

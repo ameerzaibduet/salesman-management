@@ -13,7 +13,7 @@ export function PostexAccountForm({ account, back, userId }: { account: AccountI
   );
   return (
     <div className="flex flex-wrap items-end gap-2 text-sm">
-      <form action={savePostexAccount} className="flex flex-wrap items-end gap-2">
+      <form action={savePostexAccount} className="grid w-full items-end gap-2 sm:flex sm:w-auto sm:flex-wrap">
         {owner}
         <label>
           {account ? "New API token" : "API token"}
@@ -23,7 +23,7 @@ export function PostexAccountForm({ account, back, userId }: { account: AccountI
             required={!account}
             autoComplete="new-password"
             placeholder={account ? `Saved, ends in ${account.token_last4}` : "Paste PostEx API token"}
-            className="block w-64 max-w-full rounded-lg border p-2"
+            className="block w-full sm:w-64 rounded-lg border p-2"
           />
         </label>
         <label>
@@ -31,7 +31,7 @@ export function PostexAccountForm({ account, back, userId }: { account: AccountI
           <input
             name="pickup_address_code"
             defaultValue={account?.pickup_address_code ?? "001"}
-            className="block w-36 rounded-lg border p-2"
+            className="block w-full sm:w-36 rounded-lg border p-2"
           />
         </label>
         <SubmitButton className="btn btn-primary">{account ? "Update" : "Connect"}</SubmitButton>

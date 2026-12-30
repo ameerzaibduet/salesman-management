@@ -20,7 +20,7 @@ export default async function AccountsPage({ searchParams }: { searchParams: Pro
     <>
       <Flash sp={sp} />
       <section className="overflow-x-auto panel">
-        <table className="w-full text-sm">
+        <table className="stack w-full text-sm">
           <thead className="table-head">
             <tr><th className="px-3 py-2.5">User</th><th className="px-3 py-2.5">PostEx</th><th className="px-3 py-2.5">Token</th></tr>
           </thead>
@@ -29,16 +29,16 @@ export default async function AccountsPage({ searchParams }: { searchParams: Pro
               const account = byUser.get(u.id) ?? null;
               return (
                 <tr key={u.id} className="border-t align-top">
-                  <td className="px-3 py-2.5 font-medium">
+                  <td data-full className="px-3 py-2.5 font-medium">
                     {u.full_name}
                     <div className="text-xs font-normal capitalize text-stone-600">{u.role}</div>
                   </td>
-                  <td className="px-3 py-2.5">
+                  <td data-full className="px-3 py-2.5">
                     <span className={`rounded-full px-2 py-0.5 text-xs ${account ? "bg-emerald-100 text-emerald-700" : "bg-gray-100 text-stone-600"}`}>
                       {account ? "Connected" : "No token"}
                     </span>
                   </td>
-                  <td className="px-3 py-2.5"><PostexAccountForm account={account} back="/admin/orders/accounts" userId={u.id} /></td>
+                  <td data-full className="px-3 py-2.5"><PostexAccountForm account={account} back="/admin/orders/accounts" userId={u.id} /></td>
                 </tr>
               );
             })}

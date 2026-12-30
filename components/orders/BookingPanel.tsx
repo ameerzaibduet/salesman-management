@@ -442,7 +442,7 @@ export function BookingPanel() {
 
           {rows.length > 0 && (
             <div className="overflow-x-auto rounded-lg border">
-              <table className="w-full min-w-[800px] text-sm">
+              <table className="stack w-full md:min-w-[800px] text-sm">
                 <thead className="table-head">
                   <tr>
                     <th className="px-3 py-2.5">Row / reference</th>
@@ -456,17 +456,17 @@ export function BookingPanel() {
                 <tbody>
                   {rows.map((r) => (
                     <tr key={r.line} className="border-t align-top">
-                      <td className="px-3 py-2.5">
+                      <td data-full className="px-3 py-2.5">
                         <span className="text-stone-600">{r.line}.</span> {r.order.orderRef || "—"}
                       </td>
-                      <td className="px-3 py-2.5">
+                      <td data-full data-label="Customer" className="px-3 py-2.5">
                         {r.order.customerName || "—"}
                         <div className="text-xs text-stone-600">{r.order.customerPhone}</div>
                         <div className="max-w-60 truncate text-xs text-stone-600" title={r.order.deliveryAddress}>{r.order.deliveryAddress}</div>
                       </td>
-                      <td className="px-3 py-2.5">{r.order.cityName || "—"}</td>
-                      <td className="px-3 py-2.5 text-right">{r.order.codAmount || "—"}</td>
-                      <td className="max-w-xs px-3 py-2.5">
+                      <td data-label="City" className="px-3 py-2.5">{r.order.cityName || "—"}</td>
+                      <td data-label="COD" className="px-3 py-2.5 text-right">{r.order.codAmount || "—"}</td>
+                      <td data-full data-label="Result" className="max-w-xs px-3 py-2.5">
                         <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs ${STATE_CLASS[r.state]}`}>
                           {r.state === "booking" && <Spinner />}
                           {STATE_LABEL[r.state]}
@@ -474,7 +474,7 @@ export function BookingPanel() {
                         {r.tracking && <div className="mt-1 text-xs text-emerald-700">Tracking: {r.tracking}</div>}
                         {r.message && <div className="mt-1 text-xs text-rose-700">{r.message}</div>}
                       </td>
-                      <td className="px-3 py-2.5 text-right">
+                      <td data-full className="px-3 py-2.5 text-right">
                         {!locked(r) && (
                           <button type="button" disabled={busy} onClick={() => setDraft(r)} className="btn btn-sm btn-outline">
                             <Pencil size={14} /> Edit

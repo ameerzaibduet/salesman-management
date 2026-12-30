@@ -32,7 +32,7 @@ export default async function Approvals({ searchParams }: { searchParams: Promis
   return (
     <>
       <Flash sp={sp} />
-      <div className="flex gap-2">
+      <div className="no-scrollbar flex gap-2 overflow-x-auto">
         {TABS.map((tab) => (
           <Link
             key={tab.type}
@@ -46,7 +46,7 @@ export default async function Approvals({ searchParams }: { searchParams: Promis
       </div>
 
       <section className="overflow-x-auto panel">
-        <table className="w-full text-sm">
+        <table className="stack w-full text-sm">
           <thead className="table-head">
             <tr>
               <th className="px-3 py-2.5">Salesman</th>
@@ -63,9 +63,9 @@ export default async function Approvals({ searchParams }: { searchParams: Promis
             )}
             {rows.map((r) => (
               <tr key={r.id} className="border-t align-top">
-                <td className="px-3 py-2.5">{r.salesman?.full_name}</td>
-                <td className="px-3 py-2.5 whitespace-nowrap">{type === "payment" ? r.payment_date : r.entry_date}</td>
-                <td className="px-3 py-2.5">
+                <td data-full className="px-3 py-2.5">{r.salesman?.full_name}</td>
+                <td data-label="Date" className="px-3 py-2.5 whitespace-nowrap">{type === "payment" ? r.payment_date : r.entry_date}</td>
+                <td data-label="Details" className="px-3 py-2.5">
                   {type === "payment" ? (
                     <>
                       <span className="capitalize">{r.payment_method}</span>
@@ -78,11 +78,11 @@ export default async function Approvals({ searchParams }: { searchParams: Promis
                   )}
                   {r.note && <div className="text-xs text-stone-600">{r.note}</div>}
                 </td>
-                <td className="px-3 py-2.5 text-right font-medium">{money(type === "payment" ? r.amount : r.total)}</td>
-                <td className="px-3 py-2.5 whitespace-nowrap text-xs text-stone-600">
+                <td data-label="Total" className="px-3 py-2.5 text-right font-medium">{money(type === "payment" ? r.amount : r.total)}</td>
+                <td data-label="Submitted" className="px-3 py-2.5 whitespace-nowrap text-xs text-stone-600">
                   {new Date(r.created_at).toLocaleString("en-GB", { timeZone: "Asia/Karachi" })}
                 </td>
-                <td className="space-y-2 px-3 py-2.5">
+                <td data-full className="space-y-2 px-3 py-2.5">
                   <form action={reviewTransaction}>
                     <input type="hidden" name="type" value={type} />
                     <input type="hidden" name="id" value={r.id} />

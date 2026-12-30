@@ -62,7 +62,7 @@ export async function OrdersTable({
         {showUser ? "All orders" : "My orders"} <span className="text-sm font-normal text-stone-600">({count ?? 0})</span>
       </h3>
       {error && <p className="bg-rose-50 p-3 text-sm text-rose-700">{error.message}</p>}
-      <table className="w-full text-sm">
+      <table className="stack w-full text-sm">
         <thead className="table-head">
           <tr>
             <th className="px-3 py-2.5">Date</th>
@@ -80,21 +80,21 @@ export async function OrdersTable({
           )}
           {rows.map((r) => (
             <tr key={r.id} className="border-t align-top">
-              <td className="whitespace-nowrap px-3 py-2.5">{when(r.created_at)}</td>
-              {showUser && <td className="px-3 py-2.5 font-medium">{r.profiles?.full_name ?? "—"}</td>}
-              <td className="px-3 py-2.5">
+              <td data-full className="whitespace-nowrap px-3 py-2.5">{when(r.created_at)}</td>
+              {showUser && <td data-label="Booked by" className="px-3 py-2.5 font-medium">{r.profiles?.full_name ?? "—"}</td>}
+              <td data-label="Reference" className="px-3 py-2.5">
                 {r.order_ref}
                 <div className="text-xs uppercase text-stone-600">{r.source}</div>
               </td>
-              <td className="px-3 py-2.5">
+              <td data-full data-label="Customer" className="px-3 py-2.5">
                 {r.customer_name}
                 <div className="text-xs text-stone-600">{r.customer_phone}</div>
                 <div className="max-w-60 text-xs text-stone-600">{r.delivery_address}</div>
                 {r.order_detail && <div className="max-w-60 text-xs text-stone-600">{r.order_detail}</div>}
               </td>
-              <td className="px-3 py-2.5">{r.city_name}</td>
-              <td className="whitespace-nowrap px-3 py-2.5 text-right font-medium">{money(r.cod_amount)}</td>
-              <td className="max-w-xs px-3 py-2.5">
+              <td data-label="City" className="px-3 py-2.5">{r.city_name}</td>
+              <td data-label="COD" className="whitespace-nowrap px-3 py-2.5 text-right font-medium">{money(r.cod_amount)}</td>
+              <td data-full data-label="Status" className="max-w-xs px-3 py-2.5">
                 <Badge status={r.status} />
                 {r.tracking_number && (
                   <div className="mt-1 text-xs">

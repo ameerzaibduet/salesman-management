@@ -15,7 +15,7 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
         Products here only feed the suggestion list on salesman forms. Prices are entered manually per entry.
       </p>
       <form action={addProduct} className="flex gap-2 panel p-4">
-        <input name="name" required placeholder="Product name" className="flex-1 rounded-lg border p-2" />
+        <input name="name" required placeholder="Product name" className="min-w-0 flex-1 rounded-lg border p-2" />
         <SubmitButton className="btn btn-primary">Add</SubmitButton>
       </form>
       <section className="panel">

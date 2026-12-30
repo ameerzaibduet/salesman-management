@@ -24,7 +24,7 @@ export default async function ChequesPage({ searchParams }: { searchParams: Prom
     <>
       <Flash sp={sp} />
       <h2 className="section-title">Courier cheques</h2>
-      <div className="grid grid-cols-3 gap-3">
+      <div className="cards grid grid-cols-2 gap-3 sm:grid-cols-3">
         <Card label="Cheques received" value={money(totAmount)} />
         <Card kind="taken" label="Pieces delivered" value={String(totPieces)} />
         <Card label="Profit from cheques" value={money(totProfit)} tone={totProfit >= 0 ? "green" : "red"} />
@@ -49,7 +49,7 @@ export default async function ChequesPage({ searchParams }: { searchParams: Prom
       </form>
 
       <section className="overflow-x-auto panel">
-        <table className="w-full text-sm">
+        <table className="stack w-full text-sm">
           <thead className="table-head">
             <tr>
               <th className="px-3 py-2.5">Date</th><th className="px-3 py-2.5">Courier / ref</th>
@@ -61,13 +61,13 @@ export default async function ChequesPage({ searchParams }: { searchParams: Prom
             {rows.length === 0 && <tr><td colSpan={7} className="p-4 text-center text-stone-600">No cheques yet</td></tr>}
             {rows.map((r) => (
               <tr key={r.id} className="border-t align-top">
-                <td className="px-3 py-2.5 whitespace-nowrap">{r.cheque_date}</td>
-                <td className="px-3 py-2.5">{[r.courier, r.reference].filter(Boolean).join(" · ")}{r.note && <div className="text-xs text-stone-600">{r.note}</div>}</td>
-                <td className="px-3 py-2.5 text-right">{money(r.amount)}</td>
-                <td className="px-3 py-2.5 text-right">{Number(r.pieces)}</td>
-                <td className="px-3 py-2.5 text-right">{money(r.cost_per_piece)}</td>
-                <td className="px-3 py-2.5 text-right font-medium">{money(profit(r))}</td>
-                <td className="px-3 py-2.5 text-right"><DeleteForm action={deleteCheque} id={r.id} back="/admin/rain-suits/cheques" /></td>
+                <td data-full className="px-3 py-2.5 whitespace-nowrap">{r.cheque_date}</td>
+                <td data-full data-label="Courier / ref" className="px-3 py-2.5">{[r.courier, r.reference].filter(Boolean).join(" · ")}{r.note && <div className="text-xs text-stone-600">{r.note}</div>}</td>
+                <td data-label="Amount" className="px-3 py-2.5 text-right">{money(r.amount)}</td>
+                <td data-label="Pieces" className="px-3 py-2.5 text-right">{Number(r.pieces)}</td>
+                <td data-label="Cost each" className="px-3 py-2.5 text-right">{money(r.cost_per_piece)}</td>
+                <td data-label="Profit" className="px-3 py-2.5 text-right font-medium">{money(profit(r))}</td>
+                <td data-full className="px-3 py-2.5 text-right"><DeleteForm action={deleteCheque} id={r.id} back="/admin/rain-suits/cheques" /></td>
               </tr>
             ))}
           </tbody>

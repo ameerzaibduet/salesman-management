@@ -29,7 +29,7 @@ export default async function UsersPage({ searchParams }: { searchParams: Promis
       </form>
 
       <section className="overflow-x-auto panel">
-        <table className="w-full text-sm">
+        <table className="stack w-full text-sm">
           <thead className="table-head">
             <tr>
               <th className="px-3 py-2.5">Name</th><th className="px-3 py-2.5">Email</th><th className="px-3 py-2.5">Phone</th>
@@ -39,17 +39,17 @@ export default async function UsersPage({ searchParams }: { searchParams: Promis
           <tbody>
             {users.map((u) => (
               <tr key={u.id} className="border-t align-top">
-                <td className="px-3 py-2.5">
+                <td data-full className="px-3 py-2.5">
                   {u.role === "salesman" ? (
                     <Link href={`/admin/accounts/${u.id}`} className="link">{u.full_name}</Link>
                   ) : u.full_name}
                   {u.username && <div className="text-xs text-stone-600">@{u.username}</div>}
                 </td>
-                <td className="px-3 py-2.5">{u.email}</td>
-                <td className="px-3 py-2.5">{u.phone}</td>
-                <td className="px-3 py-2.5 capitalize">{u.role}</td>
-                <td className="px-3 py-2.5">{u.is_active ? "Active" : "Disabled"}</td>
-                <td className="space-y-2 px-3 py-2.5">
+                <td data-full data-label="Email" className="px-3 py-2.5">{u.email}</td>
+                <td data-label="Phone" className="px-3 py-2.5">{u.phone}</td>
+                <td data-label="Role" className="px-3 py-2.5 capitalize">{u.role}</td>
+                <td data-label="Status" className="px-3 py-2.5">{u.is_active ? "Active" : "Disabled"}</td>
+                <td data-full className="space-y-2 px-3 py-2.5">
                   <form action={setActive}>
                     <input type="hidden" name="id" value={u.id} />
                     <input type="hidden" name="active" value={String(!u.is_active)} />

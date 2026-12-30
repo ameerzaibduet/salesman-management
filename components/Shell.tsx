@@ -11,6 +11,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { logout } from "@/app/login/actions";
+import { MobileNav } from "@/components/MobileNav";
 import { NavLinks, PageTitle, type NavItem } from "@/components/NavLinks";
 import { SubmitButton } from "@/components/SubmitButton";
 import { urdu } from "@/lib/fonts";
@@ -28,9 +29,9 @@ export function Shell({
 }) {
   return (
     <div className="min-h-screen bg-canvas lg:grid lg:grid-cols-[15.5rem_minmax(0,1fr)]">
-      {/* One menu: a bar on phones, a side panel on larger screens. */}
+      {/* Phones: this is only the top strip, the menu is MobileNav. Larger screens: side panel. */}
       <aside className="lattice text-[#f2efe4] lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col">
-        <div className="flex items-center justify-between gap-3 px-4 pt-3 lg:px-6 lg:pt-6">
+        <div className="flex items-center justify-between gap-3 px-4 py-1 lg:px-6 lg:pb-0 lg:pt-6">
           <div>
             <p lang="ur" dir="rtl" className={`${urdu.className} text-left text-2xl leading-[1.9] text-gold-400 lg:text-4xl lg:leading-[1.9]`}>
               بن وطن
@@ -42,7 +43,7 @@ export function Shell({
             <LogoutButton />
           </div>
         </div>
-        <nav aria-label="Main menu" className="no-scrollbar flex gap-1 overflow-x-auto px-3 py-3 text-sm lg:mt-4 lg:flex-1 lg:flex-col lg:overflow-y-auto">
+        <nav aria-label="Main menu" className="no-scrollbar mt-4 hidden flex-1 flex-col gap-1 overflow-y-auto px-3 py-3 text-sm lg:flex">
           <NavLinks links={links} variant="side" />
         </nav>
         <div className="hidden space-y-3 border-t border-white/15 p-4 text-sm lg:block">
@@ -55,10 +56,11 @@ export function Shell({
           <LogoutButton wide />
         </div>
       </aside>
-      <main className="app mx-auto w-full min-w-0 max-w-[90rem] space-y-6 p-4 lg:p-8">
+      <main className="app mx-auto w-full min-w-0 max-w-[90rem] space-y-4 p-3 pb-28 sm:p-4 sm:pb-28 lg:space-y-6 lg:p-8">
         <PageTitle links={links} />
         {children}
       </main>
+      <MobileNav links={links} />
     </div>
   );
 }
@@ -108,7 +110,7 @@ export function Card({
   const k = KINDS[kind ?? (tone === "red" ? "due" : tone === "green" ? "paid" : "info")];
   const Icon = k.icon;
   return (
-    <div className={`h-full rounded-2xl p-4 ${soft ? k.soft : `${k.solid} text-white shadow-md shadow-brand-900/10`}`}>
+    <div className={`h-full rounded-2xl p-3 sm:p-4 ${soft ? k.soft : `${k.solid} text-white shadow-md shadow-brand-900/10`}`}>
       <div className="flex items-start justify-between gap-2 text-sm font-medium">
         {label}
         <Icon size={20} aria-hidden className="shrink-0 opacity-80" />

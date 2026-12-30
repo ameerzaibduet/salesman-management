@@ -44,7 +44,7 @@ export default async function AccountPage({
         </p>
       </div>
 
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div className="cards grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Card kind="taken" label="Total taken" value={money(bal.total_sales)} />
         <Card kind="returned" label="Total returned" value={money(bal.total_returns)} />
         <Card label="Total paid" value={money(bal.total_payments)} tone="green" />

@@ -33,7 +33,7 @@ export default async function RainSuitsOverview({ searchParams }: { searchParams
         </p>
       )}
 
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div className="cards grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Card label="Amount we have now" value={money(s.having)} tone={s.having >= 0 ? "green" : "red"} />
         <Card label="After profit taken" value={money(s.havingAfterWithdrawals)} tone={s.havingAfterWithdrawals >= 0 ? "green" : "red"} />
         <Card label="Net profit" value={money(s.netProfit)} tone={s.netProfit >= 0 ? "green" : "red"} />
@@ -127,7 +127,7 @@ export default async function RainSuitsOverview({ searchParams }: { searchParams
 
       <section className="overflow-x-auto panel">
         <h3 className="panel-head">Rain Suits by salesman</h3>
-        <table className="w-full text-sm">
+        <table className="stack w-full text-sm">
           <thead className="table-head">
             <tr>
               <th className="px-3 py-2.5">Salesman</th>
@@ -147,28 +147,28 @@ export default async function RainSuitsOverview({ searchParams }: { searchParams
             )}
             {s.salesmen.map((r) => (
               <tr key={r.id} className="border-t">
-                <td className="px-3 py-2.5"><Link href={`/admin/accounts/${r.id}`} className="link">{r.name}</Link></td>
-                <td className="px-3 py-2.5 text-right">{r.takenQty}</td>
-                <td className="px-3 py-2.5 text-right">{r.retQty}</td>
-                <td className="px-3 py-2.5 text-right">{money(r.takenAmt)}</td>
-                <td className="px-3 py-2.5 text-right">− {money(r.deducted)}</td>
-                <td className="px-3 py-2.5 text-right">− {money(r.retAmt)}</td>
-                <td className="px-3 py-2.5 text-right">{money(r.netSales)}</td>
-                <td className="px-3 py-2.5 text-right">{money(r.cost)}</td>
-                <td className="px-3 py-2.5 text-right font-medium">{money(r.profit)}</td>
+                <td data-full className="px-3 py-2.5"><Link href={`/admin/accounts/${r.id}`} className="link">{r.name}</Link></td>
+                <td data-label="Taken" className="px-3 py-2.5 text-right">{r.takenQty}</td>
+                <td data-label="Returned" className="px-3 py-2.5 text-right">{r.retQty}</td>
+                <td data-label="Taken amount" className="px-3 py-2.5 text-right">{money(r.takenAmt)}</td>
+                <td data-label="− Deduction" className="px-3 py-2.5 text-right">− {money(r.deducted)}</td>
+                <td data-label="− Returned amount" className="px-3 py-2.5 text-right">− {money(r.retAmt)}</td>
+                <td data-label="Net sales" className="px-3 py-2.5 text-right">{money(r.netSales)}</td>
+                <td data-label="Cost" className="px-3 py-2.5 text-right">{money(r.cost)}</td>
+                <td data-label="Profit" className="px-3 py-2.5 text-right font-medium">{money(r.profit)}</td>
               </tr>
             ))}
           </tbody>
           {s.salesmen.length > 0 && (
             <tfoot className="table-foot">
               <tr>
-                <td className="px-3 py-2.5">Total</td><td /><td />
-                <td className="px-3 py-2.5 text-right">{money(s.takenAmt)}</td>
-                <td className="px-3 py-2.5 text-right">− {money(s.deducted)}</td>
-                <td className="px-3 py-2.5 text-right">− {money(s.retAmt)}</td>
-                <td className="px-3 py-2.5 text-right">{money(s.salesmenNetSales)}</td>
-                <td className="px-3 py-2.5 text-right">{money(s.salesmenNetSales - s.salesmenProfit)}</td>
-                <td className="px-3 py-2.5 text-right">{money(s.salesmenProfit)}</td>
+                <td data-full className="px-3 py-2.5">Total</td><td data-label="Taken" /><td data-label="Returned" />
+                <td data-label="Taken amount" className="px-3 py-2.5 text-right">{money(s.takenAmt)}</td>
+                <td data-label="− Deduction" className="px-3 py-2.5 text-right">− {money(s.deducted)}</td>
+                <td data-label="− Returned amount" className="px-3 py-2.5 text-right">− {money(s.retAmt)}</td>
+                <td data-label="Net sales" className="px-3 py-2.5 text-right">{money(s.salesmenNetSales)}</td>
+                <td data-label="Cost" className="px-3 py-2.5 text-right">{money(s.salesmenNetSales - s.salesmenProfit)}</td>
+                <td data-label="Profit" className="px-3 py-2.5 text-right">{money(s.salesmenProfit)}</td>
               </tr>
             </tfoot>
           )}
@@ -177,7 +177,7 @@ export default async function RainSuitsOverview({ searchParams }: { searchParams
 
       <section className="overflow-x-auto panel">
         <h3 className="panel-head">Profit taken by partners</h3>
-        <table className="w-full text-sm">
+        <table className="stack w-full text-sm">
           <thead className="table-head">
             <tr><th className="px-3 py-2.5">Date</th><th className="px-3 py-2.5">Partner</th><th className="px-3 py-2.5">Note</th><th className="px-3 py-2.5 text-right">Amount</th><th className="px-3 py-2.5" /></tr>
           </thead>
@@ -185,11 +185,11 @@ export default async function RainSuitsOverview({ searchParams }: { searchParams
             {entries.length === 0 && <tr><td colSpan={5} className="p-4 text-center text-stone-600">Nothing recorded</td></tr>}
             {entries.map((e) => (
               <tr key={e.id} className="border-t">
-                <td className="px-3 py-2.5 whitespace-nowrap">{e.entry_date}</td>
-                <td className="px-3 py-2.5">{PARTNER_NAMES[e.partner]}</td>
-                <td className="px-3 py-2.5">{e.note}</td>
-                <td className="px-3 py-2.5 text-right font-medium">{money(e.amount)}</td>
-                <td className="px-3 py-2.5 text-right"><DeleteForm action={deleteProfitTaken} id={e.id} back={back} /></td>
+                <td data-full className="px-3 py-2.5 whitespace-nowrap">{e.entry_date}</td>
+                <td data-label="Partner" className="px-3 py-2.5">{PARTNER_NAMES[e.partner]}</td>
+                <td data-label="Note" className="px-3 py-2.5">{e.note}</td>
+                <td data-label="Amount" className="px-3 py-2.5 text-right font-medium">{money(e.amount)}</td>
+                <td data-full className="px-3 py-2.5 text-right"><DeleteForm action={deleteProfitTaken} id={e.id} back={back} /></td>
               </tr>
             ))}
           </tbody>

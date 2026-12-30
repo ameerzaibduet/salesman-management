@@ -25,7 +25,7 @@ export default async function AdminDashboard({ searchParams }: { searchParams: P
     <>
       <AdminMissedAlert rows={(missed ?? []) as any[]} />
       <Flash sp={sp} />
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-5">
+      <div className="cards grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-5">
         <Card kind="taken" label="Total sales (all time)" value={money(sum("total_sales"))} />
         <Card kind="returned" label="Total returns" value={money(sum("total_returns"))} />
         <Card label="Total received" value={money(sum("total_payments"))} tone="green" />
@@ -40,7 +40,7 @@ export default async function AdminDashboard({ searchParams }: { searchParams: P
 
       <section className="overflow-x-auto panel">
         <h3 className="panel-head">Dues by salesman</h3>
-        <table className="w-full text-sm">
+        <table className="stack w-full text-sm">
           <thead className="table-head">
             <tr>
               <th className="px-3 py-2.5">Salesman</th>
@@ -57,17 +57,17 @@ export default async function AdminDashboard({ searchParams }: { searchParams: P
             )}
             {rows.map((r) => (
               <tr key={r.salesman_id} className="border-t">
-                <td className="px-3 py-2.5">
+                <td data-full className="px-3 py-2.5">
                   <Link href={`/admin/accounts/${r.salesman_id}`} className="link">
                     {r.full_name || r.username}
                   </Link>
                   {!r.is_active && <span className="ml-2 text-xs text-stone-600">(disabled)</span>}
                 </td>
-                <td className="px-3 py-2.5 text-right">{money(r.opening_balance)}</td>
-                <td className="px-3 py-2.5 text-right">{money(r.total_sales)}</td>
-                <td className="px-3 py-2.5 text-right">{money(r.total_returns)}</td>
-                <td className="px-3 py-2.5 text-right">{money(r.total_payments)}</td>
-                <td className={`px-3 py-2.5 text-right font-semibold ${Number(r.balance) > 0 ? "text-rose-700" : "text-emerald-700"}`}>
+                <td data-label="Previous" className="px-3 py-2.5 text-right">{money(r.opening_balance)}</td>
+                <td data-label="Taken" className="px-3 py-2.5 text-right">{money(r.total_sales)}</td>
+                <td data-label="Returned" className="px-3 py-2.5 text-right">{money(r.total_returns)}</td>
+                <td data-label="Paid" className="px-3 py-2.5 text-right">{money(r.total_payments)}</td>
+                <td data-label="Dues" className={`px-3 py-2.5 text-right font-semibold ${Number(r.balance) > 0 ? "text-rose-700" : "text-emerald-700"}`}>
                   {Number(r.balance) < 0 ? `${money(Math.abs(r.balance))} advance` : money(r.balance)}
                 </td>
               </tr>
@@ -76,12 +76,12 @@ export default async function AdminDashboard({ searchParams }: { searchParams: P
           {rows.length > 0 && (
             <tfoot className="table-foot">
               <tr>
-                <td className="px-3 py-2.5">Total</td>
-                <td className="px-3 py-2.5 text-right">{money(sum("opening_balance"))}</td>
-                <td className="px-3 py-2.5 text-right">{money(sum("total_sales"))}</td>
-                <td className="px-3 py-2.5 text-right">{money(sum("total_returns"))}</td>
-                <td className="px-3 py-2.5 text-right">{money(sum("total_payments"))}</td>
-                <td className="px-3 py-2.5 text-right">{money(outstanding)}</td>
+                <td data-full className="px-3 py-2.5">Total</td>
+                <td data-label="Previous" className="px-3 py-2.5 text-right">{money(sum("opening_balance"))}</td>
+                <td data-label="Taken" className="px-3 py-2.5 text-right">{money(sum("total_sales"))}</td>
+                <td data-label="Returned" className="px-3 py-2.5 text-right">{money(sum("total_returns"))}</td>
+                <td data-label="Paid" className="px-3 py-2.5 text-right">{money(sum("total_payments"))}</td>
+                <td data-label="Dues" className="px-3 py-2.5 text-right">{money(outstanding)}</td>
               </tr>
             </tfoot>
           )}

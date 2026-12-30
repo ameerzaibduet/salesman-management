@@ -25,7 +25,7 @@ export default async function LabourPage({ searchParams }: { searchParams: Promi
     <>
       <Flash sp={sp} />
       <h2 className="section-title">Stitching labour</h2>
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div className="cards grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Card kind="taken" label="Pieces stitched" value={String(sum("pieces"))} />
         <Card kind="pending" label="Total earned" value={money(sum("earned"))} />
         <Card label="Paid to labour" value={money(sum("paid"))} tone="green" />
@@ -34,7 +34,7 @@ export default async function LabourPage({ searchParams }: { searchParams: Promi
 
       <section className="overflow-x-auto panel">
         <h3 className="panel-head">Labour accounts — click a name for the full history</h3>
-        <table className="w-full text-sm">
+        <table className="stack w-full text-sm">
           <thead className="table-head">
             <tr>
               <th className="px-3 py-2.5">Name</th><th className="px-3 py-2.5 text-right">Pieces</th>
@@ -45,14 +45,14 @@ export default async function LabourPage({ searchParams }: { searchParams: Promi
             {rows.length === 0 && <tr><td colSpan={5} className="p-4 text-center text-stone-600">No labour accounts yet. Create one below.</td></tr>}
             {rows.map((r) => (
               <tr key={r.labour_id} className="border-t">
-                <td className="px-3 py-2.5">
+                <td data-full className="px-3 py-2.5">
                   <Link href={`/admin/rain-suits/labour/${r.labour_id}`} className="link">{r.full_name}</Link>
                   {!r.is_active && <span className="ml-2 text-xs text-stone-600">(disabled)</span>}
                 </td>
-                <td className="px-3 py-2.5 text-right">{Number(r.pieces)}</td>
-                <td className="px-3 py-2.5 text-right">{money(r.earned)}</td>
-                <td className="px-3 py-2.5 text-right">{money(r.paid)}</td>
-                <td className={`px-3 py-2.5 text-right font-semibold ${Number(r.balance) > 0 ? "text-rose-700" : "text-emerald-700"}`}>{money(r.balance)}</td>
+                <td data-label="Pieces" className="px-3 py-2.5 text-right">{Number(r.pieces)}</td>
+                <td data-label="Earned" className="px-3 py-2.5 text-right">{money(r.earned)}</td>
+                <td data-label="Taken" className="px-3 py-2.5 text-right">{money(r.paid)}</td>
+                <td data-label="Remaining" className={`px-3 py-2.5 text-right font-semibold ${Number(r.balance) > 0 ? "text-rose-700" : "text-emerald-700"}`}>{money(r.balance)}</td>
               </tr>
             ))}
           </tbody>
