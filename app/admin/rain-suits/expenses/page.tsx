@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LinkSpinner } from "@/components/LinkSpinner";
 import { requireRole } from "@/lib/session";
 import { money, one, today, type SP } from "@/lib/format";
 import { Card, Flash } from "@/components/Shell";
@@ -52,7 +53,7 @@ export default async function ExpensesPage({ searchParams }: { searchParams: Pro
       <div className="flex gap-2 text-sm">
         {[["", "All"], ["other", "Other"], ["material", "Material"], ["ads", "Ads"]].map(([v, l]) => (
           <Link key={v} href={v ? `/admin/rain-suits/expenses?cat=${v}` : "/admin/rain-suits/expenses"}
-            className={`rounded-lg border px-3 py-1.5 ${(cat ?? "") === v ? "bg-black text-white" : "bg-white"}`}>{l}</Link>
+            className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 ${(cat ?? "") === v ? "bg-black text-white" : "bg-white"}`}>{l}<LinkSpinner /></Link>
         ))}
       </div>
 

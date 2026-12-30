@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { LinkSpinner } from "@/components/LinkSpinner";
 import { usePathname } from "next/navigation";
 
 const TABS = [
@@ -21,9 +22,10 @@ export function RainNav() {
           <Link
             key={t.href}
             href={t.href}
-            className={`whitespace-nowrap rounded-lg border px-3 py-1.5 ${active ? "bg-black text-white" : "bg-white hover:bg-gray-100"}`}
+            className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border px-3 py-1.5 ${active ? "bg-black text-white" : "bg-white hover:bg-gray-100"}`}
           >
             {t.label}
+            <LinkSpinner />
           </Link>
         );
       })}

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LinkSpinner } from "@/components/LinkSpinner";
 import { requireRole } from "@/lib/session";
 import { TABLES, isTxType, money, one, type SP, type TxType } from "@/lib/format";
 import { pendingCount } from "@/lib/data";
@@ -36,9 +37,10 @@ export default async function Approvals({ searchParams }: { searchParams: Promis
           <Link
             key={tab.type}
             href={`${back}?tab=${tab.type}`}
-            className={`rounded-lg border px-3 py-1.5 text-sm ${tab.type === type ? "bg-black text-white" : "bg-white"}`}
+            className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-sm ${tab.type === type ? "bg-black text-white" : "bg-white"}`}
           >
             {tab.label} ({counts[tab.type]})
+            <LinkSpinner />
           </Link>
         ))}
       </div>

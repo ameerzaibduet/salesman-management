@@ -3,28 +3,20 @@
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { today } from "@/lib/format";
+import { Spinner } from "@/components/SubmitButton";
 
 function monthStart(t: string) {
   return t.slice(0, 8) + "01";
 }
 
-function Spinner() {
-  return (
-    <svg className="h-4 w-4 animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" className="opacity-25" />
-      <path d="M4 12a8 8 0 018-8" stroke="currentColor" strokeWidth="4" strokeLinecap="round" className="opacity-90" />
-    </svg>
-  );
-}
-
-export function RangeFilter({ path, from, to }: { path: string; from: string; to: string }) {
+export function RangeFilter({ path, from, to, user }: { path: string; from: string; to: string; user?: string }) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
   const [which, setWhich] = useState<"apply" | "month" | "30" | null>(null);
 
   const go = (f: string, t: string, w: "apply" | "month" | "30") => {
     setWhich(w);
-    startTransition(() => router.push(`${path}?from=${f}&to=${t}`));
+    startTransition(() => router.push(`${path}?from=${f}&to=${t}${user ? `&user=${user}` : ""}`));
   };
 
   const t = today();

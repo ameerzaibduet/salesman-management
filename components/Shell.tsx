@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { logout } from "@/app/login/actions";
+import { NavLinks } from "@/components/NavLinks";
 import { SubmitButton } from "@/components/SubmitButton";
 
 export function Shell({
@@ -26,11 +26,7 @@ export function Shell({
           </div>
         </div>
         <nav className="mx-auto flex max-w-7xl gap-1 overflow-x-auto px-4 pb-2 text-sm">
-          {links.map((l) => (
-            <Link key={l.href} href={l.href} className="whitespace-nowrap rounded px-3 py-1.5 hover:bg-gray-100">
-              {l.label}
-            </Link>
-          ))}
+          <NavLinks links={links} />
         </nav>
       </header>
       <main className="mx-auto max-w-7xl space-y-6 p-4">{children}</main>
@@ -63,9 +59,9 @@ export function Card({ label, value, tone }: { label: string; value: string; ton
 
 export function Badge({ status }: { status: string }) {
   const c =
-    status === "approved"
+    status === "approved" || status === "booked"
       ? "bg-green-100 text-green-700"
-      : status === "rejected"
+      : status === "rejected" || status === "failed" || status === "unknown"
       ? "bg-red-100 text-red-700"
       : "bg-yellow-100 text-yellow-800";
   return <span className={`rounded-full px-2 py-0.5 text-xs ${c}`}>{status}</span>;

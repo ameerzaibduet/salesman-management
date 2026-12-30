@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LinkSpinner } from "@/components/LinkSpinner";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { PAGE_SIZE, TABLES, hrefWith, money, pageOf, type SP, type TxType } from "@/lib/format";
 import { deleteTransaction } from "@/app/actions/transactions";
@@ -136,8 +137,8 @@ export async function Ledger({
             </table>
             <div className="flex items-center justify-between border-t p-2 text-sm">
               {page > 0 ? (
-                <Link href={hrefWith(path, sp, { [PAGE_KEY[type]]: page - 1 })} className="rounded border px-2 py-1">
-                  Previous
+                <Link href={hrefWith(path, sp, { [PAGE_KEY[type]]: page - 1 })} className="inline-flex items-center gap-1.5 rounded border px-2 py-1">
+                  Previous <LinkSpinner />
                 </Link>
               ) : (
                 <span />
@@ -146,8 +147,8 @@ export async function Ledger({
                 Page {page + 1} / {lastPage + 1}
               </span>
               {page < lastPage ? (
-                <Link href={hrefWith(path, sp, { [PAGE_KEY[type]]: page + 1 })} className="rounded border px-2 py-1">
-                  Next
+                <Link href={hrefWith(path, sp, { [PAGE_KEY[type]]: page + 1 })} className="inline-flex items-center gap-1.5 rounded border px-2 py-1">
+                  Next <LinkSpinner />
                 </Link>
               ) : (
                 <span />

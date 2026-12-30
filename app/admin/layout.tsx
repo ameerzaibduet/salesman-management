@@ -10,6 +10,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
       links={[
         { href: "/admin/dashboard", label: "Dashboard" },
         { href: "/admin/dues", label: "Dues" },
+        { href: "/admin/orders", label: "Orders" },
         { href: "/admin/rain-suits", label: "Rain Suits" },
         { href: "/admin/approvals", label: "Pending Approvals" },
         { href: "/admin/missed", label: "Missed Entries" },

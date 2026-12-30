@@ -12,6 +12,7 @@ export default async function SalesmanLayout({ children }: { children: React.Rea
         { href: "/salesman/sales", label: "Products Taken" },
         { href: "/salesman/returns", label: "Return Products" },
         { href: "/salesman/payments", label: "Payments" },
+        { href: "/salesman/orders", label: "Book Orders" },
       ]}
     >
       {children}
