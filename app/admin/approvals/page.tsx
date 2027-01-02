@@ -3,6 +3,7 @@ import { LinkSpinner } from "@/components/LinkSpinner";
 import { requireRole } from "@/lib/session";
 import { TABLES, isTxType, money, one, type SP, type TxType } from "@/lib/format";
 import { pendingCount } from "@/lib/data";
+import { getEntryCheck } from "@/lib/entry-check";
 import { reviewTransaction } from "@/app/actions/transactions";
 import { Flash } from "@/components/Shell";
 import { SubmitButton } from "@/components/SubmitButton";
@@ -28,6 +29,12 @@ export default async function Approvals({ searchParams }: { searchParams: Promis
     .limit(200);
   const rows = (data ?? []) as any[];
   const back = "/admin/approvals";
+
+  // Warn before approving an entry with fewer pieces than the salesman's booked parcels of that day.
+  const days = type === "sale" ? rows.map((r) => String(r.entry_date)).sort() : [];
+  const check = days.length ? await getEntryCheck(supabase, { from: days[0], to: days[days.length - 1] }) : null;
+  const shortFor = (r: { salesman_id: string; entry_date: string }) =>
+    (check?.rows ?? []).filter((c) => c.short > 0 && c.salesmanId === r.salesman_id && c.day === r.entry_date);
 
   return (
     <>
@@ -77,6 +84,11 @@ export default async function Approvals({ searchParams }: { searchParams: Promis
                     </>
                   )}
                   {r.note && <div className="text-xs text-stone-600">{r.note}</div>}
+                  {shortFor(r).map((c) => (
+                    <div key={c.product} className="mt-1 text-xs font-semibold text-rose-700">
+                      ⚠ {c.product}: {c.pieces} pieces booked this day, {c.entered} entered ({c.short} short)
+                    </div>
+                  ))}
                 </td>
                 <td data-label="Total" className="px-3 py-2.5 text-right font-medium">{money(type === "payment" ? r.amount : r.total)}</td>
                 <td data-label="Submitted" className="px-3 py-2.5 whitespace-nowrap text-xs text-stone-600">

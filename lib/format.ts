@@ -10,6 +10,13 @@ export function today() {
   return new Date().toLocaleDateString("en-CA", { timeZone: TZ }); // YYYY-MM-DD
 }
 
+/** The day n days before today, in Pakistan. */
+export function daysAgo(n: number) {
+  const d = new Date(today());
+  d.setUTCDate(d.getUTCDate() - n);
+  return d.toISOString().slice(0, 10);
+}
+
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
 export type SP = Record<string, string | string[] | undefined>;

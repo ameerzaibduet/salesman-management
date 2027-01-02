@@ -6,6 +6,7 @@ import { AccountSummary } from "@/components/AccountSummary";
 import { RangeFilter } from "@/components/RangeFilter";
 import { Card, Flash } from "@/components/Shell";
 import { AdminMissedAlert } from "@/components/MissedAlert";
+import { ShortEntryAlert } from "@/components/ShortEntryAlert";
 
 export default async function AdminDashboard({ searchParams }: { searchParams: Promise<SP> }) {
   const sp = await searchParams;
@@ -23,6 +24,7 @@ export default async function AdminDashboard({ searchParams }: { searchParams: P
 
   return (
     <>
+      <ShortEntryAlert supabase={supabase} />
       <AdminMissedAlert rows={(missed ?? []) as any[]} />
       <Flash sp={sp} />
       <div className="cards grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-5">

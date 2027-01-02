@@ -117,7 +117,7 @@ const ALIASES: Record<keyof OrderInput, string[]> = {
 const HEADERS = ORDER_KEYS.map((k) => ALIASES[k][0]);
 
 export const CSV_TEMPLATE =
-  HEADERS.join(",") + "\nORD-1001,Ali Khan,03001234567,House 1 Street 2,Karachi,2500,1,1,2 shirts\n";
+  HEADERS.join(",") + "\nORD-1001,Ali Khan,03001234567,House 1 Street 2,Karachi,2500,1,1,Rain suit black\n";
 
 /** Returns each order with its row number in the file. Throws a readable message on a bad file. */
 export function readOrdersCsv(text: string): { line: number; order: OrderInput }[] {
